@@ -31,7 +31,7 @@ async function setup(){const t=prompt(tok?"GitHubトークンを貼り直す(空
  if(t===null)return;const v=t.trim();
  if(!v){tok=null;try{localStorage.removeItem(TK)}catch(e){}return status()}
  const r=await fetch(API,{headers:{Authorization:"Bearer "+v,Accept:"application/vnd.github+json"},cache:"no-store"}).catch(()=>null);
- if(!r||!r.ok){alert(r?"このトークンでは karada-data を開けません("+r.status+")":"通信できませんでした");return}
+ if(!r||!r.ok){alert(!r?"通信できませんでした":r.status===401?"トークンが無効です。コピーし直して貼ってください。":r.status===404?"このトークンは karada-data を見る権限がありません。\nトークンの設定で Repository access を「Only select repositories」にして karada-data を選び、Permissions の Contents を「Read and write」にしてください。":"karada-data を開けません("+r.status+")");return}
  tok=v;try{localStorage.setItem(TK,v)}catch(e){}status();sync()}
 
 // ---- GitHub ----
