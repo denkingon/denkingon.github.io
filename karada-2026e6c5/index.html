@@ -385,6 +385,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",
 #prog-pos .dcard .ng::before{content:"✕ ";color:#e5484d;font-weight:800}
 #prog-pos .dcard .feel{color:var(--mute)}
 #prog-pos .dcard .feel b{color:var(--ink)}
+#prog-pos .dcard .mus{background:color-mix(in srgb,#ff5a36 10%,transparent);border-left:4px solid #ff5a36;padding:6px 10px;border-radius:0 8px 8px 0;margin:8px 0 4px}
+#prog-pos .dcard .off{background:var(--tint,#eaf6fa);border-left:4px solid var(--line);padding:6px 10px;border-radius:0 8px 8px 0;margin:4px 0}
+#prog-pos .dcard .mh{display:block;font-size:12.5px;margin-bottom:2px}
+#prog-pos .dcard .mus .mh{color:#e0441f}
+#prog-pos .dcard .off .mh{color:var(--mute)}
 #prog-pos .dtrig{margin:0 0 18px}
 #prog-pos .card .pri{font-size:12.5px;font-weight:700;color:var(--acc)}
 #prog-pos ol.refs{padding-left:1.4em;font-size:14px}
@@ -2772,25 +2777,26 @@ function walk(t,bad){const ph=t/1150*2*Math.PI,s=Math.sin(ph),hip=[112,102-Math.
  const arm=sg=>{const th=(sg*-s*(bad?14:24)+(sg*-s<0?-10:0))*Math.PI/180,e=[n[0]+29*Math.sin(th),n[1]+29*Math.cos(th)];return[e,[e[0]+27*Math.sin(th+.25),e[1]+27*Math.cos(th+.25)]];};
  const[e,w]=arm(1),[e2,w2]=arm(-1);const h=bad?[n[0]+14,n[1]-9]:[n[0]+2,n[1]-17];return{h,n,m,p:hip,k,a,k2,a2,e,w,e2,w2};}
 const DAY=[
- {t:'座る：坐骨の上に座る',when:'座っている間ずっと',ok:'耳・肩・お尻が縦に並ぶ。背もたれに寄りかからない',ng:'お尻が前へずれて背中が丸まり、頭が前に出る',feel:'お尻の下の<b>2つの硬い骨（坐骨）</b>に体重を乗せる。手をお尻の下に入れると骨が分かる',lab:'背中が丸い・頭が前',
-  g:t=>SIT,b:t=>SLUMP,draw:(P,bad)=>FLOOR+CHAIR+dSide(P,{hot:bad?[]:['low'],bad:bad?{trapU:.7}:null}),ov:(P,bad)=>bad?'':dash(P.p[0],P.p[1],P.p[0],28,'#1e9e55')+yd(P.h)+yd(P.n)+yd(P.p)},
- {t:'スマホは顔の前まで上げる',when:'スマホ・本を見るとき',ok:'スマホを目の高さへ。首は立てたまま目線だけ下げる',ng:'手元を見下ろして、頭が前へ落ちる',feel:'肘を<b>反対の手で支える</b>と腕が疲れない',lab:'下を向いて頭が落ちる',
+ {t:'座る：坐骨の上に座る',when:'座っている間ずっと',ok:'耳・肩・お尻が縦に並ぶ。背もたれに寄りかからない',ng:'お尻が前へずれて背中が丸まり、頭が前に出る',feel:'お尻の下の<b>2つの硬い骨（坐骨）</b>に体重を乗せる。手をお尻の下に入れると骨が分かる',lab:'背中が丸い・頭が前',in:'<b>お腹の奥</b>（腹横筋）を軽くへこませ、<b>腰の両脇</b>（脊柱起立筋の腰の部分）で骨盤を立てる。強さは2〜3割',off:'肩・首・お尻は抜く。背中全体を反らせない',tag:'お腹の奥・腰の両脇',
+  g:t=>SIT,b:t=>SLUMP,draw:(P,bad)=>FLOOR+CHAIR+dSide(P,{hot:bad?[]:['low','abs'],glow:.7,bad:bad?{trapU:.7}:null}),ov:(P,bad)=>bad?'':dash(P.p[0],P.p[1],P.p[0],28,'#1e9e55')+yd(P.h)+yd(P.n)+yd(P.p)},
+ {t:'スマホは顔の前まで上げる',when:'スマホ・本を見るとき',ok:'スマホを目の高さへ。首は立てたまま目線だけ下げる',ng:'手元を見下ろして、頭が前へ落ちる',feel:'肘を<b>反対の手で支える</b>と腕が疲れない',lab:'下を向いて頭が落ちる',in:'<b>首の前の深い筋</b>（頸長筋。喉の両脇）で頭を背骨の上に乗せておく。スマホを持つ腕は<b>肘を脇に寄せて</b>二の腕で支える',off:'首の後ろと肩は抜く。肩が上がったら肘を下ろす',tag:'首の前（喉の両脇）',
   g:t=>({...SIT,e:[110,92],w:[140,60]}),b:t=>({...SIT,n:[103,72],h:[119,62],m:[97,97],e:[109,103],w:[131,108]}),
-  draw:(P,bad)=>FLOOR+CHAIR+dSide(P,{hot:[],bad:bad?{trapU:.7}:null}),ov:(P,bad)=>{const E=eye(P),W=P.w;return `<rect x="${(W[0]-3).toFixed(1)}" y="${(W[1]-11).toFixed(1)}" width="7" height="15" rx="2" fill="#2b3445"/>`+dash(E[0],E[1],W[0],W[1]-4,bad?'#e5484d':'#1e9e55');}},
- {t:'チンタック：顎を真後ろへ',when:'30分に1回・5回',ok:'頭が床と平行に真後ろへすべる。二重あごになる',ng:'顎を下に引くだけ（うなずき）。頭は前に出たまま',feel:'<b>後頭部で後ろの壁を押す</b>感じ。目線の高さは変えない',lab:'うなずいているだけ',
+  draw:(P,bad)=>FLOOR+CHAIR+dSide(P,{hot:bad?[]:['neckF'],glow:.7,bad:bad?{trapU:.7}:null}),ov:(P,bad)=>{const E=eye(P),W=P.w;return `<rect x="${(W[0]-3).toFixed(1)}" y="${(W[1]-11).toFixed(1)}" width="7" height="15" rx="2" fill="#2b3445"/>`+dash(E[0],E[1],W[0],W[1]-4,bad?'#e5484d':'#1e9e55');}},
+ {t:'チンタック：顎を真後ろへ',when:'30分に1回・5回',ok:'頭が床と平行に真後ろへすべる。二重あごになる',ng:'顎を下に引くだけ（うなずき）。頭は前に出たまま',feel:'<b>後頭部で後ろの壁を押す</b>感じ。目線の高さは変えない',lab:'うなずいているだけ',in:'<b>首の前の深い筋</b>（頸長筋・頭長筋）。喉の両脇がじわっと硬くなる',off:'首の前の表面の筋（胸鎖乳突筋。耳の下から鎖骨へ斜めに走る太い筋）は浮かせない。首の後ろも抜く',tag:'首の前（喉の両脇）',
   g:t=>{const s=dosc(t/1700);return{...SIT,h:DL2([108,53],[98,53],s)};},b:t=>{const s=dosc(t/1700);return{...SIT,h:DL2([108,53],[110,61],s)};},
-  draw:(P,bad)=>FLOOR+CHAIR+dSide(P,{hot:[]}),ov:(P,bad)=>bad?arrow(124,46,2,14,'#e5484d'):arrow(126,46,-16,0,'#1e9e55')},
- {t:'肩甲骨を後ろポケットへ',when:'1時間に数回・2〜3秒',ok:'肩甲骨が下がって少し寄る。首が長くなる',ng:'胸を張ろうとして肩がすくみ、首の付け根が固まる',feel:'肩甲骨を<b>ズボンの後ろポケットにしまう</b>感じ。2〜3秒で力を抜く',lab:'肩をすくめて固める',
+  draw:(P,bad)=>FLOOR+CHAIR+dSide(P,{hot:bad?[]:['neckF'],glow:.8}),ov:(P,bad)=>bad?arrow(124,46,2,14,'#e5484d'):arrow(126,46,-16,0,'#1e9e55')},
+ {t:'肩甲骨を後ろポケットへ',when:'1時間に数回・2〜3秒',ok:'肩甲骨が下がって少し寄る。首が長くなる',ng:'胸を張ろうとして肩がすくみ、首の付け根が固まる',feel:'肩甲骨を<b>ズボンの後ろポケットにしまう</b>感じ。2〜3秒で力を抜く',lab:'肩をすくめて固める',in:'<b>肩甲骨の下の内側</b>（僧帽筋下部）と<b>脇の下の背中側</b>（広背筋）。反対の手で脇の下を触ると硬くなる',off:'首の付け根（僧帽筋上部）は柔らかいまま。胸は張りすぎない',tag:'肩甲骨の下・脇の下',
   g:t=>{const s=dosc(t/1700);return shift(BKV,['sL','sR','eL','eR','wL','wR'],5*s);},b:t=>shift(BKV,['sL','sR','eL','eR','wL','wR'],-8),
-  draw:(P,bad)=>FLOOR+dBack(P,{hot:bad?[]:['mid'],bad:bad?{trapU:1}:null}),ov:(P,bad)=>(bad?'':arrow(100,78,0,16,'#1e9e55')+arrow(140,78,0,16,'#1e9e55'))+'<text x="232" y="186" font-size="9" font-weight="700" fill="#6b7f88" text-anchor="end">背中側から見た図</text>'},
- {t:'立つ：耳・肩・くるぶしが一直線',when:'立っている・待っているとき',ok:'横から見て、耳・肩・くるぶしが縦の線に乗る',ng:'頭が前、背中が丸く、腰が前へ突き出る',feel:'<b>頭のてっぺんを糸で真上につられる</b>感じ。胸を張りすぎない',lab:'頭が前・腰が前',
-  g:t=>STAND,b:t=>SLOUCH,draw:(P,bad)=>FLOOR+dSide(P,{hot:[],bad:bad?{trapU:.7}:null}),ov:(P,bad)=>dash(P.a[0],190,P.a[0],14,bad?'#e5484d':'#1e9e55')+yd(P.h)+yd(P.n)+yd(P.a)},
- {t:'歩く：目線は5m先、腕は後ろへ',when:'歩いているとき',ok:'目線は5m先の地面。腕は前より後ろへ大きく振る',ng:'足元を見て頭が下がり、腕は前でだけ振る',feel:'<b>肘で後ろを突く</b>ように腕を振ると、肩が前に巻かない',lab:'足元を見ている',
-  g:t=>walk(t,0),b:t=>walk(t,1),draw:(P,bad)=>FLOOR+dSide(P,{hot:[],bad:bad?{trapU:.6}:null}),ov:(P,bad)=>{const E=eye(P);return bad?dash(E[0],E[1],150,190,'#e5484d'):dash(E[0],E[1],240,E[1]+38,'#1e9e55');}}];
+  draw:(P,bad)=>FLOOR+dBack(P,{hot:bad?[]:['mid','lat'],glow:.7,bad:bad?{trapU:1}:null}),ov:(P,bad)=>(bad?'':arrow(100,78,0,16,'#1e9e55')+arrow(140,78,0,16,'#1e9e55'))+'<text x="234" y="20" font-size="9" font-weight="700" fill="#6b7f88" text-anchor="end">背中側から見た図</text>'},
+ {t:'立つ：耳・肩・くるぶしが一直線',when:'立っている・待っているとき',ok:'横から見て、耳・肩・くるぶしが縦の線に乗る',ng:'頭が前、背中が丸く、腰が前へ突き出る',feel:'<b>頭のてっぺんを糸で真上につられる</b>感じ。胸を張りすぎない',lab:'頭が前・腰が前',in:'<b>お尻</b>（大殿筋）を軽く締めて腰が前へ出るのを止め、<b>お腹の奥</b>を軽くへこませる。頭は首の前の深い筋で背骨の上へ',off:'膝は突っ張らず軽くゆるめる。肩と首は抜く',tag:'お尻・お腹の奥',
+  g:t=>STAND,b:t=>SLOUCH,draw:(P,bad)=>FLOOR+dSide(P,{hot:bad?[]:['glute','abs'],glow:.7,bad:bad?{trapU:.7}:null}),ov:(P,bad)=>dash(P.a[0],190,P.a[0],14,bad?'#e5484d':'#1e9e55')+yd(P.h)+yd(P.n)+yd(P.a)},
+ {t:'歩く：目線は5m先、腕は後ろへ',when:'歩いているとき',ok:'目線は5m先の地面。腕は前より後ろへ大きく振る',ng:'足元を見て頭が下がり、腕は前でだけ振る',feel:'<b>肘で後ろを突く</b>ように腕を振ると、肩が前に巻かない',lab:'足元を見ている',in:'腕を後ろへ振るときに<b>肩甲骨の間</b>（菱形筋・僧帽筋中部）と<b>肩の後ろ</b>。足は<b>お尻</b>で地面を後ろへ押す',off:'肩と首は抜く。腕は肘から先を振り回さない',tag:'肩甲骨の間・お尻',
+  g:t=>walk(t,0),b:t=>walk(t,1),draw:(P,bad)=>FLOOR+dSide(P,{hot:bad?[]:['mid','glute'],glow:.7,bad:bad?{trapU:.6}:null}),ov:(P,bad)=>{const E=eye(P);return bad?dash(E[0],E[1],150,190,'#e5484d'):dash(E[0],E[1],240,E[1]+38,'#1e9e55');}}];
 function drawD(i,ms){const D=DAY[i],T=5600,t=ms%T,k=t<2400?0:t<2800?(t-2400)/400:t<5200?1:1-(t-5200)/400,u=k*k*(3-2*k);
  const P=dmix(D.g(ms),D.b(ms),u),bad=u>.5,col=bad?'#e5484d':'#1e9e55',lab=bad?'✕ '+D.lab:'○ 正しい';
- return D.draw(P,bad)+D.ov(P,bad)+`<rect x="6" y="6" rx="10" height="22" width="${(lab.length*12.5+16).toFixed(0)}" fill="${col}"/><text x="14" y="22" font-size="12.5" font-weight="800" fill="#fff">${lab}</text>`;}
-$("dlist").innerHTML=DAY.map((D,i)=>`<div class="dcard"><svg viewBox="0 0 240 200" data-d="${i}" aria-hidden="true">${drawD(i,1000)}</svg><div class="tx"><span class="when">${D.when}</span><h3>${D.t}</h3><p class="ok">${D.ok}</p><p class="ng">${D.ng}</p><p class="feel">${D.feel}</p></div></div>`).join("");
+ const tg=bad?'':`<rect x="6" y="172" rx="9" height="20" width="${((D.tag.length+6)*11.8+14).toFixed(0)}" fill="#ff5a36"/><text x="13" y="186" font-size="11.5" font-weight="800" fill="#fff">力を入れる：${D.tag}</text>`;
+ return D.draw(P,bad)+D.ov(P,bad)+tg+`<rect x="6" y="6" rx="10" height="22" width="${(lab.length*12.5+16).toFixed(0)}" fill="${col}"/><text x="14" y="22" font-size="12.5" font-weight="800" fill="#fff">${lab}</text>`;}
+$("dlist").innerHTML=DAY.map((D,i)=>`<div class="dcard"><svg viewBox="0 0 240 200" data-d="${i}" aria-hidden="true">${drawD(i,1000)}</svg><div class="tx"><span class="when">${D.when}</span><h3>${D.t}</h3><p class="ok">${D.ok}</p><p class="ng">${D.ng}</p><p class="mus"><b class="mh">力を入れる</b>${D.in}</p><p class="off"><b class="mh">抜く</b>${D.off}</p><p class="feel">${D.feel}</p></div></div>`).join("");
 const RM=matchMedia("(prefers-reduced-motion: reduce)");const t0=performance.now();
 (function loop(now){const vis=$("bfig").getClientRects().length>0;if(vis){const t=RM.matches?1500:now-t0;$("bfig").innerHTML=drawB(BED[cur],t);$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawB(BED[+sv.dataset.f],t);});document.querySelectorAll("svg[data-d]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawD(+sv.dataset.d,t);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=scapCheck(t);});}requestAnimationFrame(loop);})(performance.now());
 renderList();$("bcap").textContent=BED[0].cap;$("bfig").innerHTML=drawB(BED[0],2400);
