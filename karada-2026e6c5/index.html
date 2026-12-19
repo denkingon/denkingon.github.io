@@ -237,6 +237,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",
 #prog-back .stage{position:relative;background:var(--coT);aspect-ratio:6/5;max-height:62svh;width:100%}
 #prog-back .stage svg{position:absolute;inset:0;width:100%;height:100%}
 #prog-back .tag{position:absolute;left:12px;top:12px;background:var(--co);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px}
+#prog-back .angs{position:absolute;left:8px;bottom:8px;display:flex;gap:2px;padding:2px;border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);z-index:2}
+#prog-back .angs button{font:inherit;font-size:13px;font-weight:700;padding:6px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+#prog-back .angs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#prog-back .stage svg{--prop:var(--steel)}
 #prog-back .tag.rest{background:var(--ink);color:var(--bg)}
 #prog-back .mus{position:absolute;right:12px;top:10px;max-width:calc(100% - 90px);font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--bg) 82%,transparent);padding:3px 10px;border-radius:99px}
 #prog-back .mus b{color:var(--hot)}
@@ -251,6 +255,10 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",
 #prog-back .exn{font:700 22px/1.25 "Zen Kaku Gothic New",sans-serif;margin:0}
 #prog-back .si{color:var(--mut);font-size:14px}
 #prog-back .big{font:700 clamp(44px,9vw,64px)/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#prog-back .mode{display:inline-block;vertical-align:middle;margin-right:8px;padding:3px 10px;border-radius:999px;font:800 13px "Zen Kaku Gothic New",sans-serif;letter-spacing:.02em}
+#prog-back .mode.rep{background:#ff8a3d;color:#141413}
+#prog-back .mode.tm{background:#5aa9ff;color:#141413}
+#prog-back .mode.rs{background:var(--ink);color:var(--bg)}
 #prog-back .big small{font:700 18px "Zen Kaku Gothic New",sans-serif;margin-left:4px}
 #prog-back .fc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:start;padding:10px;border-bottom:1px solid var(--line);background:var(--card)}
 #prog-back .fcs{position:relative;aspect-ratio:6/5;background:var(--coT);border-radius:10px;overflow:hidden}
@@ -459,6 +467,14 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",
 #prog-gym .fc .ng::before{content:"✕ ";color:#e5484d;font-weight:800}
 #prog-gym .fc .how::before{content:"？ ";color:#2340f5;font-weight:800}
 @media(max-width:640px){#prog-gym .exb .fc{grid-template-columns:1fr}}
+#prog-gym .figw{grid-area:f;position:relative;min-width:0}
+#prog-gym .figw svg.anim{display:block}
+#prog-gym .angs{position:absolute;left:6px;bottom:6px;display:flex;gap:2px;padding:2px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,var(--bg));z-index:2}
+#prog-gym .angs button{font:inherit;font-size:12px;font-weight:700;padding:5px 10px;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+#prog-gym .angs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#prog-gym .langw .angs{left:auto;right:10px;bottom:10px;background:rgba(255,255,255,.14)}
+#prog-gym .langw .angs button{color:#f2f2ef;font-size:14px;padding:7px 13px}
+#prog-gym .langw .angs button[aria-pressed=true]{background:#f2f2ef;color:#1c1c1a}
 #prog-gym .exb svg.anim{grid-area:f;width:100%;height:220px;color:var(--ink);background:var(--bg);border-radius:12px}
 #prog-gym .sr{margin:2px 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
 #prog-gym .sr .big{font-size:22px;white-space:nowrap}
@@ -552,6 +568,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",
 #prog-gym .clk small{display:block;font-size:12px;color:#a5a5a0}
 #prog-gym .clock{font-size:clamp(42px,12vw,92px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 #prog-gym .clock.rest{color:var(--jump)}
+#prog-gym .clock small{font-size:.38em;margin-left:.08em}
+#prog-gym .clk small.lhint{margin-top:4px;font-size:12px;color:#a5a5a0}
+#prog-gym .mode{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.02em}
+#prog-gym .mode.rep{background:#ff8a3d;color:#141413}
+#prog-gym .mode.tm{background:#5aa9ff;color:#141413}
+#prog-gym .mode.rs{background:var(--jump);color:#141413}
 #prog-gym .msg{padding:10px 12px;border-radius:12px;background:#1f1f1d;font-size:16px;line-height:1.45;min-height:3.3em}
 #prog-gym .msg .lab{font-size:12px;color:#a5a5a0;display:block}
 #prog-gym .msg b{color:var(--jump)}
@@ -843,6 +865,7 @@ html.lock-pos #prog-pos .player .fig{flex:1 1 auto;min-height:0;max-height:52vh;
       </div>
       <div class="lfig">
         <svg id="j-lsvg" preserveAspectRatio="xMidYMid meet" aria-label="今の種目の動き"></svg>
+        <div class="langw" id="j-lang"></div>
         <span class="phase" id="j-lphase">準備</span>
         <div class="ldays" id="j-ldays"></div>
         <div class="done" id="j-ldone"><div><h2 class="disp">出し切った。</h2><p id="j-ldonemsg">30分以内に食べる。</p></div></div>
@@ -850,7 +873,7 @@ html.lock-pos #prog-pos .player .fig{flex:1 1 auto;min-height:0;max-height:52vh;
       <div class="linfo">
         <div class="nameRow">
           <div><div class="lname disp" id="j-lname"></div><div class="setl" id="j-lsetl"></div></div>
-          <div class="clk"><small id="j-lclab">残り</small><div class="clock disp" id="j-lclock">0:00</div></div>
+          <div class="clk"><small id="j-lclab">残り</small><div class="clock disp" id="j-lclock">0:00</div><small class="lhint" id="j-lhint"></small></div>
         </div>
         <div class="msg" id="j-lmsg"></div>
         <div class="llim" id="j-llim" hidden></div>
@@ -925,7 +948,7 @@ html.lock-pos #prog-pos .player .fig{flex:1 1 auto;min-height:0;max-height:52vh;
 
 <div class="band"><div class="wrap main">
   <div class="player">
-    <div class="stage"><svg id="b-fig" viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="tag" id="b-tag">お手本</div><div class="mus" id="b-mus"></div></div>
+    <div class="stage"><svg id="b-fig" viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div class="tag" id="b-tag">お手本</div><div class="angw" id="b-angw"></div><div class="mus" id="b-mus"></div></div>
     <div class="fc"><div class="fcs"><svg id="b-cfig" viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div><div class="fct"><h3>フォームチェック</h3><p class="ok" id="b-cok"></p><p class="ng" id="b-cng"></p><p class="how" id="b-chow"></p></div></div>
     <div class="hud">
       <div class="r1"><div><p class="exn" id="b-exn"></p><div class="si" id="b-si"></div></div><div class="big" id="b-big"></div></div>
@@ -1490,9 +1513,94 @@ function draw(o){const T=o.T;let out="";const far=[],near=[],bodyP=[],tops=[];
   if(o.lab&&lbl){const k=o.lab===true?1:o.lab,a=lbl.at,d=nrm(lbl.dir),e=ad(a,mul(d,T*(o.bv?.6:.42))),fs=T*.15*k;
     out+=`<line x1="${f2(a[0])}" y1="${f2(a[1])}" x2="${f2(e[0])}" y2="${f2(e[1])}" stroke="${SC}" stroke-width="${f2(T*.02)}"/><text x="${f2(e[0]+(d[0]>=0?.03:-.03)*T)}" y="${f2(e[1]+fs*.35)}" font-size="${f2(fs)}" font-weight="800" fill="${SC}" text-anchor="${d[0]>=0?"start":"end"}" paint-order="stroke" stroke="var(--bg,#fff)" stroke-width="${f2(fs*.25)}">肩甲骨</text>`;}
   return out;}
+/* ===== 立体で描く(2026-12-19)。横以外のアングル(斜め・後ろ)用 =====
+   座標は SVG の向き(y が下)。x=体の前後(横から見た図の左右)、z=体の左右(横から見た図では手前が+)。
+   a=カメラの角度(0=横, 90=x の−側から)。画面の x = x·cos a + z·sin a、手前ほど深さ d が大きい。
+   o = {T, a, spine:[[x,y],…](z=0の面), bk:[x,y], pts:{sL,sR,eL,eR,wL,wR,hL,hR,kL,kR,aL,aR,tL,tR}(3D),
+        head:{c:[x,y,z],r}, face:[x,y,z], hot:[…], glow, elev, lab, props:[…], ext:{}(範囲を集める) } */
+function view3(o){const T=o.T,A=(o.a||0)*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A);
+  const ext=o.ext;const pr=p=>{const q=[p[0]*ca+p[2]*sa,p[1]];if(ext){ext.x0=Math.min(ext.x0,q[0]);ext.x1=Math.max(ext.x1,q[0]);ext.y0=Math.min(ext.y0,q[1]);ext.y1=Math.max(ext.y1,q[1]);}return q;};
+  const dep=p=>-p[0]*sa+p[2]*ca;const V=[-sa,0,ca];
+  const a3=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],m3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const G=o.glow==null?.6:o.glow,P2=o.pts||{};let out="";
+  /* 胴:背骨に沿って楕円の断面を並べ、となり同士の凸包をつなぐ */
+  const S=spineFn(o.spine,o.bk);const LAT=[0,0,1];
+  const WL=[[-.12,.25],[0,.29],[.2,.25],[.42,.25],[.62,.29],[.82,.32],[.97,.31],[1.06,.2],[1.12,.09]];
+  const sec=t=>{const{q,n}=S(t),wb=lerpTab(WB,t)*T,wf=lerpTab(WF,t)*T,wl=lerpTab(WL,t)*T;const n3=[n[0],n[1],0];
+    const c=a3([q[0],q[1],0],m3(n3,(wb-wf)/2));return{c,n3,an:(wb+wf)/2,al:wl};};
+  const surf=(t,th,k)=>{const s=sec(t);k=k||1;return a3(s.c,a3(m3(s.n3,s.an*Math.cos(th)*k),m3(LAT,s.al*Math.sin(th)*k)));};
+  const facing=(t,th)=>{const s=sec(t);const nn=a3(m3(s.n3,Math.cos(th)/s.an),m3(LAT,Math.sin(th)/s.al));return d3(nn,V);};
+  const ring=t=>{const r=[];for(let i=0;i<18;i++)r.push(pr(surf(t,i/18*2*Math.PI)));return r;};
+  const torso=[];for(let i=0;i<13;i++){const t0=-.12+1.2*i/13,t1=-.12+1.2*(i+1)/13;torso.push("M"+hull(ring(Math.max(-.12,t0-.035)).concat(ring(Math.min(1.08,t1+.035)))).map(P).join("L")+"Z");}
+  const top=sec(1).c,dTor=dep(sec(.5).c),dTop=dep(top);
+  /* 手足:胴より奥は先に、手前は後で */
+  const ch=[["sL","eL","wL","ua","fa"],["sR","eR","wR","ua","fa"],["hL","kL","aL","th","sh"],["hR","kR","aR","th","sh"]];
+  const farP=[],bodyP=[],nearA=[];
+  ch.forEach(([a,b,c,k1,k2],i)=>{if(!P2[a]||!P2[b])return;const arm=i<2;const segs=[[P2[a],P2[b],k1]];if(P2[c])segs.push([P2[b],P2[c],k2]);
+    const ft=!arm&&P2[c]&&P2[c==="aL"?"tL":"tR"];if(ft)segs.push([P2[c],ft,"ft"]);
+    const paths=segs.map(([p,q,k])=>{const w=W[k];return capsule(pr(p),pr(q),w[0]*T,w[1]*T);});
+    const dm=segs.reduce((s,[p,q])=>s+dep(p)+dep(q),0)/(2*segs.length);
+    const dRef=arm?dTop:dep(sec(0).c);
+    if(dm<dRef-.12*T)farP.push([dm,paths]);else if(arm)nearA.push([dm,paths]);else bodyP.push(...paths);});
+  farP.sort((x,y)=>x[0]-y[0]);
+  const PR=o.props||[],dB=dep(sec(.3).c);const propSVG=back=>PR.filter(p=>(p.d<dB)===back).map(p=>p.svg).join("");
+  out+=propSVG(true);
+  farP.forEach(([,ps])=>{out+=`<g opacity=".92">${layer(ps,SKF,T)}</g>`;});
+  /* 首と頭 */
+  const H=o.head;let headSVG="",headBehind=false;
+  if(H){const hc=H.c,r=H.r;const nb=surf(1.02,0,0);bodyP.push(capsule(pr([top[0],top[1],0]),pr(hc),W.nk[0]*T,W.nk[1]*T));
+    headBehind=dep(hc)<dTop-.25*T;
+    const fd=nrm3(o.face||m3(sec(1).n3,-1)),up=nrm3(a3([hc[0]-top[0],hc[1]-top[1],hc[2]-0],[0,0,0]));
+    const c2=pr(hc),fz=d3(fd,V);
+    headSVG+=`<circle cx="${f2(c2[0])}" cy="${f2(c2[1])}" r="${f2(r)}" fill="${HAIR}" stroke="${OL}" stroke-width="${f2(T*.02)}"/>`;
+    [-1,1].forEach(sg=>{const e=a3(hc,a3(m3(LAT,sg*.93*r),m3(up,-.03*r)));if(dep(e)-dep(hc)>-.35*r){const q=pr(e);headSVG+=`<ellipse cx="${f2(q[0])}" cy="${f2(q[1])}" rx="${f2(.17*r*Math.max(.35,Math.abs(d3(LAT,[sa,0,0]))+Math.abs(d3(fd,[ca,0,sa]))*.4))}" ry="${f2(.22*r)}" fill="${SKF}" stroke="${OL}" stroke-width="${f2(T*.01)}"/>`;}});
+    if(fz>-.25){const fc=pr(a3(hc,a3(m3(fd,.2*r),m3(up,-.12*r))));const k=Math.min(1,(fz+.25)/.6);
+      headSVG+=`<circle cx="${f2(fc[0])}" cy="${f2(fc[1])}" r="${f2(.86*r*(.55+.45*k))}" fill="${SK}"/>`;
+      [-1,1].forEach(sg=>{const e=a3(hc,a3(a3(m3(fd,.86*r),m3(up,.18*r)),m3(LAT,sg*.33*r)));if(dep(e)>dep(hc)+.1*r){const q=pr(e);headSVG+=`<circle cx="${f2(q[0])}" cy="${f2(q[1])}" r="${f2(.1*r)}" fill="${OL}"/>`;}});
+      const ns=a3(hc,a3(m3(fd,1.05*r),m3(up,-.05*r)));const q=pr(ns);headSVG+=`<circle cx="${f2(q[0])}" cy="${f2(q[1])}" r="${f2(.13*r)}" fill="${SK}" stroke="${OL}" stroke-width="${f2(T*.012)}"/>`;}
+  }
+  if(headBehind){out+=headSVG;headSVG="";}
+  out+=layer(torso.concat(bodyP),SK,T);
+  /* 効く筋肉:胴の表面のこちらを向いた部分だけ */
+  const patch=(t0,t1,h0,h1)=>{let s="";for(let i=0;i<5;i++)for(let j=0;j<5;j++){const ta=t0+(t1-t0)*i/5,tb=t0+(t1-t0)*(i+1)/5,ha=h0+(h1-h0)*j/5,hb=h0+(h1-h0)*(j+1)/5;if(facing((ta+tb)/2,(ha+hb)/2)<=0)continue;const q=[surf(ta,ha),surf(tb,ha),surf(tb,hb),surf(ta,hb)].map(pr);s+=`M${q.map(P).join("L")}Z`;}return s;};
+  const RG={lat:[[.28,.7,.45,1.35],[.28,.7,-1.35,-.45]],mid:[[.62,.95,-.6,.6]],back:[[.15,.9,-.45,.45]],low:[[.05,.4,-.5,.5]],glute:[[-.1,.16,-1.1,1.1]],chest:[[.66,.95,Math.PI-.9,Math.PI+.9]],abs:[[.22,.6,Math.PI-.55,Math.PI+.55]],serr:[[.5,.8,1.35,2],[.5,.8,-2,-1.35]],trapU:[[.93,1.08,.3,1.25],[.93,1.08,-1.25,-.3]]};
+  let hot="";(o.hot||[]).forEach(k=>{(RG[k]||[]).forEach(r=>{const d=patch(...r);if(d)hot+=`<path d="${d}" fill="${HOT}" opacity="${f2(.15+.6*G)}" stroke="none"/>`;});
+    if(k==="delt")["sL","sR"].forEach(s=>{if(P2[s]&&dep(P2[s])>=dTop-.2*T){const q=pr(P2[s]);hot+=`<circle cx="${f2(q[0])}" cy="${f2(q[1])}" r="${f2(.15*T)}" fill="${HOT}" opacity="${f2(.15+.6*G)}"/>`;}});});
+  out+=hot;
+  /* 背骨の線と肩甲骨(背中がこちらを向いているときだけ) */
+  let sp=[];for(let i=0;i<=12;i++){const t=.02+.94*i/12;if(facing(t,0)>0)sp.push(pr(surf(t,0,1.01)));else if(sp.length>1){break;}}
+  if(sp.length>1)out+=`<polyline points="${sp.map(q=>f2(q[0])+","+f2(q[1])).join(" ")}" fill="none" stroke="${OL}" stroke-opacity=".45" stroke-width="${f2(T*.02)}" stroke-dasharray="${f2(T*.03)} ${f2(T*.04)}"/>`;
+  const e=(o.elev||0)*.14;let lbl=null;
+  [-1,1].forEach(sg=>{const pts=[[.95+e,.22],[.62+e,.34],[.93+e,1.05],[.99+e,.75]].map(([t,h])=>[t,sg*h]);const f=facing(.82,sg*.55);if(f<=0)return;
+    const q=pts.map(([t,h])=>pr(surf(t,h,1.02)));out+=`<path d="M${q.map(P).join("L")}Z" fill="${SC}" fill-opacity=".5" stroke="${SC}" stroke-width="${f2(T*.025)}" stroke-linejoin="round"/>`;
+    const c=mid3(q[0],q[1],q[2]);if(!lbl||c[0]>lbl[0])lbl=c;});
+  out+=headSVG;
+  nearA.sort((x,y)=>x[0]-y[0]).forEach(([,ps])=>{out+=layer(ps,SK,T);});
+  out+=propSVG(false);
+  /* 関節の点(見えている側) */
+  const JK=["sL","sR","eL","eR","wL","wR","hL","hR","kL","kR","aL","aR"];
+  JK.forEach(k=>{const p=P2[k];if(!p)return;const arm=k[0]==="s"||k[0]==="e"||k[0]==="w";if(dep(p)<(arm?dTop:dB)-.12*T)return;const q=pr(p);out+=`<circle cx="${f2(q[0])}" cy="${f2(q[1])}" r="${f2(T*.045)}" fill="${JT}" stroke="#fff" stroke-width="${f2(T*.015)}"/>`;});
+  if(o.lab&&lbl){const k=o.lab===true?1:o.lab,fs=T*.15*k,ex=[lbl[0]+.42*T,lbl[1]-.25*T];
+    out+=`<line x1="${f2(lbl[0])}" y1="${f2(lbl[1])}" x2="${f2(ex[0])}" y2="${f2(ex[1])}" stroke="${SC}" stroke-width="${f2(T*.02)}"/><text x="${f2(ex[0]+.03*T)}" y="${f2(ex[1]+fs*.35)}" font-size="${f2(fs)}" font-weight="800" fill="${SC}" paint-order="stroke" stroke="var(--bg,#fff)" stroke-width="${f2(fs*.25)}">肩甲骨</text>`;}
+  return out;}
+function nrm3(a){const l=Math.hypot(a[0],a[1],a[2])||1e-9;return[a[0]/l,a[1]/l,a[2]/l];}
+function hull(pts){const p=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+  for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q);}
+  for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q);}
+  up.pop();lo.pop();return lo.concat(up);}
+/* 道具を立体で:箱・棒・円盤(バーベルのプレート)・ダンベル。返り値の d は奥行き(手前/奥の判定用) */
+function prop3(a,list,ext){const A=a*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A);const pr=p=>{const q=[p[0]*ca+p[2]*sa,p[1]];if(ext){ext.x0=Math.min(ext.x0,q[0]);ext.x1=Math.max(ext.x1,q[0]);ext.y0=Math.min(ext.y0,q[1]);ext.y1=Math.max(ext.y1,q[1]);}return q;};const dep=p=>-p[0]*sa+p[2]*ca;
+  const C="var(--prop)",out=[];
+  list.forEach(g=>{if(g.t==="box"){const[x0,x1,y0,y1,z0,z1]=g.b;const c=[];[x0,x1].forEach(x=>[y0,y1].forEach(y=>[z0,z1].forEach(z=>c.push(pr([x,y,z])))));out.push({d:g.d==null?dep([(x0+x1)/2,0,(z0+z1)/2]):g.d,svg:`<path d="M${hull(c).map(P).join("L")}Z" fill="${C}" opacity="${g.op||1}"/>`});}
+    else if(g.t==="slab"){const c=[g.a,g.b].flatMap(p=>[pr([p[0],p[1],p[2]-g.hz]),pr([p[0],p[1],p[2]+g.hz])]);out.push({d:g.d==null?(dep(g.a)+dep(g.b))/2:g.d,svg:`<path d="M${hull(c).map(P).join("L")}Z" fill="${C}" stroke="${C}" stroke-width="${f2(g.w)}" stroke-linejoin="round"/>`});}
+    else if(g.t==="line"){const p=pr(g.a),q=pr(g.b);out.push({d:g.d==null?(dep(g.a)+dep(g.b))/2:g.d,svg:`<line x1="${f2(p[0])}" y1="${f2(p[1])}" x2="${f2(q[0])}" y2="${f2(q[1])}" stroke="${g.c||C}" stroke-width="${f2(g.w)}" stroke-linecap="round"/>`});}
+    else if(g.t==="plate"){const q=pr(g.c);out.push({d:dep(g.c),svg:`<ellipse cx="${f2(q[0])}" cy="${f2(q[1])}" rx="${f2(Math.max(.03,g.r*Math.abs(ca)))}" ry="${f2(g.r)}" fill="#555" stroke="#d7262e" stroke-width="${f2(g.r*.2)}"/>`});pr([g.c[0]+g.r,g.c[1]+g.r,g.c[2]]);pr([g.c[0]-g.r,g.c[1]-g.r,g.c[2]]);}
+    else if(g.t==="db"){const a1=[g.c[0],g.c[1],g.c[2]-.17],b1=[g.c[0],g.c[1],g.c[2]+.17];const p=pr(a1),q=pr(b1);const s=(x,r)=>`<ellipse cx="${f2(x[0])}" cy="${f2(x[1])}" rx="${f2(Math.max(.04,r*Math.abs(ca)))}" ry="${f2(r)}" fill="#777"/>`;out.push({d:dep(g.c)+.02,svg:`<line x1="${f2(p[0])}" y1="${f2(p[1])}" x2="${f2(q[0])}" y2="${f2(q[1])}" stroke="#888" stroke-width=".07"/>${s(p,.13)}${s(q,.13)}`});}});
+  return out;}
+
 function mid3(a,b,c){return[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3];}
 function pts2(a){return a.map(P).join("L");}
-window.BF={draw,SK,OL,SC};
+window.BF={draw,view3,prop3,SK,OL,SC};
 })();
 
 </script>
@@ -2325,6 +2433,7 @@ function bodySVG(key,P,on,o){o=o||{};const X=EX[key],hd={c:P.h,r:9};
  return BF.draw({T,spine:[P.p,P.m,P.n],bk,head:hd,limbs:[[P.p,P.k,'th'],[P.k,P.a,'sh'],[P.a,toe,'ft'],[P.n,P.e,'ua'],[P.e,P.w,'fa']],
   hot:HM[key]||[],glow:on,bad:o.bad,lab:o.lab,elev:o.elev||0,joints:['n','e','w','m','p','k','a'].map(q=>P[q])});}
 function fig(key,ms){
+  if(!NO3[key]){const a=angB(key,ANG);if(a!=null)return fig3(key,ms,a);}
   const X=EX[key],fr=X.fr,tot=fr.reduce((s,f)=>s+f[1],0);let t=ms%tot,i=0;
   while(t>fr[i][1]){t-=fr[i][1];i++}
   const a=fr[(i-1+fr.length)%fr.length],b=fr[i],u=ease(Math.min(1,t/b[1])),A=X.po[a[0]],B=X.po[b[0]];
@@ -2332,9 +2441,47 @@ function fig(key,ms){
   const on=a[2]+(b[2]-a[2])*u;
   return X.pr.map(p=>PR[p]).join('')+bodySVG(key,P,on,{lab:true})+(X.v=='f'?'<text x="120" y="198" font-size="9" font-weight="700" fill="var(--mut)" text-anchor="middle">背中側から見た図</text>':'');
 }
+/* ===== 立体(斜め・後ろ/横)。横の図には左右の幅を、背中側の図には前後の奥行きを足す ===== */
+const ANGN=['横','斜め','後ろ'];let ANG=+store.get('bk.ang',0)||0;
+const NO3={slr:1,ptw:1};
+/* 片側の幅(胴の長さTに対する比) w=手首 e=肘 k=膝 a=足首 */
+const BZ={wslide:{w:.3,e:.38},catcow:{w:.3,e:.3},scappu:{w:.36,e:.36},push:{w:.4,e:.55},pupp:{w:.36,e:.42},assist:{w:.48,e:.55},assistC:{w:.3,e:.4},row:{w:.5,e:.45},knee:{w:.42,e:.45},yr:{w:.9,e:.6},rh:{w:.3,e:.3,k:.12,a:.1},cobra:{w:.32,e:.34},ctl:{w:.32,e:.32},arm:{w:.36,e:.36}};
+/* 背中側の図の奥行き(体の前へ、px) */
+const FZ={e:7,w:4,k:4,a:0,h:3};
+const P3={
+  side:[{t:'line',a:[62,6,-55],b:[62,192,-55],w:4},{t:'line',a:[62,6,55],b:[62,192,55],w:4},{t:'line',a:[62,22,-55],b:[100,22,-55],w:4},{t:'line',a:[62,22,55],b:[100,22,55],w:4},{t:'line',a:[100,22,-60],b:[100,22,60],w:4},{t:'line',a:[62,104,-55],b:[80,104,-55],w:4},{t:'line',a:[62,104,55],b:[80,104,55],w:4},{t:'line',a:[28,192,-55],b:[150,192,-55],w:4},{t:'line',a:[28,192,55],b:[150,192,55],w:4}],
+  front:[{t:'line',a:[120,10,-80],b:[120,192,-80],w:4},{t:'line',a:[120,10,80],b:[120,192,80],w:4},{t:'line',a:[120,12,-80],b:[124,20,-60],w:4},{t:'line',a:[120,12,80],b:[124,20,60],w:4},{t:'line',a:[124,20,-60],b:[124,20,60],w:4},{t:'line',a:[120,104,-80],b:[140,104,-80],w:4},{t:'line',a:[120,104,80],b:[140,104,80],w:4},{t:'line',a:[90,192,-80],b:[150,192,-80],w:4},{t:'line',a:[90,192,80],b:[150,192,80],w:4}],
+  dip:[{t:'line',a:[40,0,-28],b:[40,192,-28],w:4},{t:'line',a:[40,0,28],b:[40,192,28],w:4},{t:'line',a:[40,112,-28],b:[70,112,-28],w:5},{t:'line',a:[40,112,28],b:[70,112,28],w:5},{t:'line',a:[10,192,-28],b:[92,192,-28],w:4},{t:'line',a:[10,192,28],b:[92,192,28],w:4}],
+  wall:[{t:'box',b:[150,156,0,192,-90,90],op:.55}]};
+const bench3=(x1,x2,y)=>[{t:'box',b:[x1,x2,y,y+8,-16,16]},...[x1+10,x2-10].flatMap(x=>[-12,12].map(z=>({t:'line',a:[x,y+8,z],b:[x,192,z],w:3})))];
+P3.benchA=bench3(148,232,150);P3.benchR=bench3(30,130,140);P3.benchY=bench3(70,214,140);
+const SGN={};
+function to3(key,P){const X=EX[key],pts={},V=(q,z,dx)=>[q[0]+(dx||0),q[1],z];let spine,bk,head,face=null;
+ if(X.v=='f'){const C=120,z=q=>q[0]-C;spine=[[C,P.p[1]],[C,P.m[1]],[C,P.n[1]]];bk=[-1,0];head={c:[C+FZ.h,P.h[1],z(P.h)],r:9};
+  [['s',0],['e',FZ.e],['w',FZ.w],['h',0],['k',FZ.k],['a',FZ.a]].forEach(([j,fx])=>['L','R'].forEach(s=>{const q=P[j+s];if(q)pts[j+s]=[C+fx,q[1],z(q)];}));
+  ['L','R'].forEach(s=>{const a=pts['a'+s];if(a)pts['t'+s]=[a[0]+14,a[1]+2,a[2]*1.1];});}
+ else{const T=Math.hypot(P.p[0]-P.n[0],P.p[1]-P.n[1])||50,b=BZ[key]||{},Z={s:.3,h:.14,e:b.e||.34,w:b.w||.34,k:b.k||.16,a:b.a||.16};
+  spine=[P.p,P.m,P.n];bk=BK[key]||[-1,0];head={c:[P.h[0],P.h[1],0],r:9};
+  const sd=[P.a[0]-P.k[0],P.a[1]-P.k[1]],sl=Math.hypot(sd[0],sd[1])||1,fd=[-bk[0],-bk[1]];let ft=[-sd[1]/sl,sd[0]/sl];if(ft[0]*fd[0]+ft[1]*fd[1]<0)ft=[-ft[0],-ft[1]];
+  [-1,1].forEach(sg=>{const s=sg<0?'L':'R';pts['s'+s]=V(P.n,sg*Z.s*T);pts['e'+s]=V(P.e,sg*Z.e*T);pts['w'+s]=V(P.w,sg*Z.w*T);pts['h'+s]=V(P.p,sg*Z.h*T);pts['k'+s]=V(P.k,sg*Z.k*T);pts['a'+s]=V(P.a,sg*Z.a*T);pts['t'+s]=[P.a[0]+ft[0]*T*.26,P.a[1]+ft[1]*T*.26,sg*(Z.a+.04)*T];});}
+ return{pts,spine,bk,head};}
+function angB(key,i){const X=EX[key];if(X.v=='f')return i===0?.001:i===1?50:null;if(!i)return null;
+ if(SGN[key]==null){const fd=-(BK[key]||[-1,0])[0],po=Object.values(X.po)[0];SGN[key]=Math.abs(fd)>.5?(fd>0?1:-1):(po.h[0]<po.a[0]?-1:1);}return SGN[key]*(i===1?50:90);}
+function frameP(key,ms){const X=EX[key],fr=X.fr,tot=fr.reduce((s,f)=>s+f[1],0);let t=ms%tot,i=0;while(t>fr[i][1]){t-=fr[i][1];i++}
+ const a=fr[(i-1+fr.length)%fr.length],b=fr[i],u=ease(Math.min(1,t/b[1])),A=X.po[a[0]],B=X.po[b[0]];const P={};for(const k in B){const p=A[k]||B[k];P[k]=[p[0]+(B[k][0]-p[0])*u+X.dx,p[1]+(B[k][1]-p[1])*u]}
+ return{P,on:a[2]+(b[2]-a[2])*u};}
+const CX={};
+function fig3(key,ms,a){const X=EX[key],{P,on}=frameP(key,ms),g=to3(key,P);const T=X.v=='f'?Math.max(40,P.p[1]-P.n[1]):(Math.hypot(P.p[0]-P.n[0],P.p[1]-P.n[1])||50);
+ const ck=key+'@'+a;if(CX[ck]==null){const e={x0:1e9,x1:-1e9,y0:1e9,y1:-1e9};const ps=Object.values(X.po);ps.forEach(po=>{const Q={};for(const k in po)Q[k]=[po[k][0]+X.dx,po[k][1]];BF.view3({T,a,...to3(key,Q),ext:e});});CX[ck]=120-(e.x0+e.x1)/2;}
+ const props=[];X.pr.forEach(p=>{if(P3[p])props.push(...P3[p]);});
+ return `<line class="fl" x1="0" y1="192" x2="240" y2="192"/><g transform="translate(${CX[ck].toFixed(1)} 0)">`+BF.view3({T,a,...g,hot:HM[key]||[],glow:on,lab:true,props:BF.prop3(a,props)})+'</g>';}
+const angBtns=key=>NO3[key]?'':`<div class="angs" role="group" aria-label="見る向き">${ANGN.map((n,i)=>`<button type="button" data-bang="${i}" aria-pressed="${ANG===i}">${i===2&&EX[key].v=='s'&&Math.abs((BK[key]||[-1,0])[0])<=.5?'足側':n}</button>`).join('')}</div>`;
+
+window.__bfig=(k,ms,i)=>{const sv=ANG;ANG=i;const r=fig(k,ms);ANG=sv;return r;};
 const svg=$('fig');
 const csvg=$('cfig');
-function loop(now){window.runLock&&runLock('back',!S.paused&&S.ph!=='idle'&&S.ph!=='done');if(!S.paused){svg.innerHTML=fig(cur,now-t0);csvg.innerHTML=cfig(cur,now-t0)}requestAnimationFrame(loop)}
+$('angw').onclick=e=>{const b=e.target.closest('[data-bang]');if(!b)return;ANG=+b.dataset.bang;store.set('bk.ang',ANG);$('angw').dataset.k='';};
+function loop(now){{const aw=$('angw');if(aw.dataset.k!==cur){aw.dataset.k=cur;aw.innerHTML=angBtns(cur);}}window.runLock&&runLock('back',!S.paused&&S.ph!=='idle'&&S.ph!=='done');if(!S.paused){svg.innerHTML=fig(cur,now-t0);csvg.innerHTML=cfig(cur,now-t0)}requestAnimationFrame(loop)}
 
 /* program */
 const per=it=>(EX[it.ex].per||3.5);
@@ -2402,7 +2549,7 @@ function enter(k){
   if(st.t==='w'){
     show(it.ex,it.wu?'ウォームアップ':'本番');$('exn').textContent=X.nm;$('si').textContent=it.wu?'ウォームアップ':`${st.s} / ${it.sets} セット`+(it.tip?' ・ '+it.tip:'');$('add').hidden=true;
     if(it.secs){S.ph='work';S.end=Date.now()+it.secs*1000;$('stp').hidden=true;$('skip').textContent='次へ';say(`${X.nm}。${it.secs}秒。${X.cue[0]}`)}
-    else{S.ph='reps';S.end=0;$('stp').hidden=false;$('rv').value=it.reps;$('rv').textContent=it.reps;$('big').innerHTML=`${it.reps}<small>回</small>`;$('skip').textContent='セット完了';
+    else{S.ph='reps';S.end=0;$('stp').hidden=false;$('rv').value=it.reps;$('rv').textContent=it.reps;$('big').innerHTML=`<span class="mode rep">回数で数える</span>${it.reps}<small>回</small>`;$('skip').textContent='セット完了';
       say(st.s===1?`${X.nm}。${it.sets>1?it.sets+'セット、':''}${it.reps}回。${X.cue[0]}`:`${st.s}セット目。${it.reps}回。`)}
   }else{
     const nx=items[st.nx];S.ph='rest';S.end=Date.now()+st.secs*1000;$('stp').hidden=true;$('add').hidden=false;$('skip').textContent='休憩を飛ばす';
@@ -2423,7 +2570,7 @@ function finish(){
   try{wl&&wl.release()}catch(e){}renderMenu();
 }
 setInterval(()=>{
-  if(!S.end||S.paused)return;const left=Math.max(0,Math.ceil((S.end-Date.now())/1000));S.left=left;$('big').textContent=fmt(left);
+  if(!S.end||S.paused)return;const left=Math.max(0,Math.ceil((S.end-Date.now())/1000));S.left=left;$('big').innerHTML=`<span class="mode ${S.ph==='rest'?'rs':'tm'}">${S.ph==='rest'?'休憩':'時間で数える'}</span>${fmt(left)}${left<60?'<small>秒</small>':''}`;
   if(left<=3&&left>0&&!S.said[left]){S.said[left]=1;beep(880,.12)}
   if(S.ph==='rest'&&left===10&&!S.said.t){S.said.t=1;say('あと10秒')}
   if(left===0){beep(1320,.3);S.end=0;next()}
@@ -2431,7 +2578,7 @@ setInterval(()=>{
 
 /* events */
 $('go').onclick=()=>{beep(660,.08);lock();if(S.ph==='done'){idle()}S.ph='ready';S.end=0;let c=3;$('go').hidden=true;$('exn').textContent='準備';say('はじめます');
-  const iv=setInterval(()=>{if(c>0){$('big').textContent=c;beep(880,.1);c--}else{clearInterval(iv);enter(0)}},800)};
+  const iv=setInterval(()=>{if(c>0){$('big').innerHTML=`<span class="mode rs">準備</span>${c}`;beep(880,.1);c--}else{clearInterval(iv);enter(0)}},800)};
 $('skip').onclick=()=>{S.end=0;next()};
 let qt=0;
 $('quit').onclick=()=>{const b=$('quit');
@@ -3006,7 +3153,8 @@ function gbody(k,f,o){o=o||{};const V=q=>[q[0],-q[1]];const limbs=[],jt=[];const
   else if(sp){d.spine=sp.map(V);const n=f.SP?f.SP.n:[-1,0];d.bk=[n[0],-n[1]];sp.forEach(q=>jt.push(V(q)));}
   const seen=[];jt.forEach(q=>{if(!seen.some(s=>Math.hypot(s[0]-q[0],s[1]-q[1])<.03))seen.push(q);});d.joints=seen;
   return BF.draw(d);}
-function figSVG(k,p,ring,lab){
+function figSVG(k,p,ring,lab,a){
+  if(a){const r=fig3(k,p,ring,lab,a);if(r)return r;}
   const f=pose(k,p),b=bbox(k);const X=q=>q[0].toFixed(3),Y=q=>(-q[1]).toFixed(3);
   let h=b.floor?`<rect x="${b.x}" y="0" width="${b.w}" height="${b.h}" fill="var(--prop)" opacity=".35"/>`:"";
   f.R.forEach(r=>{if(r[0]==="r")h+=`<rect x="${r[1]}" y="${-r[4]}" width="${(r[3]-r[1]).toFixed(3)}" height="${(r[4]-r[2]).toFixed(3)}" fill="var(--prop)"/>`;else if(r[0]==="l")h+=`<line x1="${X(r[1])}" y1="${Y(r[1])}" x2="${X(r[2])}" y2="${Y(r[2])}" stroke="var(--prop)" stroke-width="${r[3]}" stroke-linecap="round"/>`;});
@@ -3016,6 +3164,81 @@ function figSVG(k,p,ring,lab){
   if(ring&&f.m[ring]){const q=f.m[ring],r=.3*(1+.12*Math.sin(performance.now()/1000*7.5));h+=`<circle cx="${X(q)}" cy="${Y(q)}" r="${(r+.04).toFixed(3)}" fill="none" stroke="#141413" stroke-width=".03"/><circle cx="${X(q)}" cy="${Y(q)}" r="${r.toFixed(3)}" fill="none" stroke="#ffd400" stroke-width=".06"/>`;}
   const px=lab?.7:0;return{h,vb:`${(b.x-px).toFixed(2)} ${b.y.toFixed(2)} ${(b.w+2*px).toFixed(2)} ${b.h.toFixed(2)}`};
 }
+
+/* ===== 立体(斜め・後ろ)。横の図の関節に、左右の幅を足して3Dにする ===== */
+const ANGN=["横","斜め","後ろ"];let ANG=+store.get("gym-ang",0)||0;
+const NO3={slr:1};
+const lp=(a,b)=>s=>lerp(a,b,s);
+/* 体の左右の幅(片側、gym の単位。肩の関節=.38) h=手 e=肘 k=膝 a=足首 */
+const WZ={sq:{h:.78,e:.62,k:.42,a:.36},dl:{h:.48,e:.44,k:.24,a:.2},rdl:{h:.45,e:.42,k:.22,a:.2},bench:{h:.85,e:.7,k:.5,a:.55},pend:{h:.62,e:.6,k:.25,a:.22},row:{h:.32,e:.38,k:.22,a:.25},
+ wpull:{h:.9,e:lp(.86,.66),k:.15,a:.12},lat:{h:.95,e:lp(.9,.7),k:.3,a:.3},fp:{h:lp(.18,.62),e:lp(.42,.78)},srow:{h:.13,e:.33,k:.25,a:.25},inc:{h:lp(.62,.42),e:.66,k:.4,a:.45},sp:{h:lp(.62,.45),e:.62,k:.35,a:.4},
+ dip:{h:.4,e:.42,k:.12,a:.12},curl:{h:.4,e:.4},lr:{h:.55,e:.52,k:.12,a:.12},pup:{h:.48,e:.5,k:.17,a:.17},lp:{k:.33,a:.3},bul:{a:.25,k:.25},lc:{k:.15,a:.15}};
+const ASYM={warm:1,bul:1,row:1};
+/* 道具の幅:r=箱の幅(片側) l=線ごとの扱い(pair=左右2本, zb=左右に渡る棒, slab=板) g=手の間の棒/ロープ */
+const PZ={sq:{l:[{pair:.62}]},wpull:{l:[{zb:1.1}]},lr:{l:[{zb:1.1}]},dip:{l:[{pair:.4}]},inc:{l:[{slab:.3}]},sp:{l:[{slab:.3}]},lp:{l:[{slab:.35},{pair:.3},{slab:.35}]},
+ lat:{g:"bar"},srow:{g:"bar"},fp:{g:"rope"},calf:{r:[.5,1.2]},box:{r:[.6]},vj:{}};
+const BAR=[.12,.12,.12];
+function g3(k,p,a,o){o=o||{};const f=pose(k,p),s=osc(p);if(NO3[k]||(!f.J.length&&!f.BV))return null;
+  const zz=WZ[k]||{},gv=(v,d)=>v==null?d:(typeof v==="function"?v(s):v);
+  const Z={s:.38,h:.17,e:gv(zz.e,.42),w:gv(zz.h,.43),k:gv(zz.k,.2),a:gv(zz.a,.2)};Z.t=Z.a+.05;
+  const V3=(q,z)=>[q[0],-q[1],z];const pts={},pairs=[];let spine,bk,head,props=[];
+  if(f.BV){/* サイドレイズ・プローンT:左右の図から作る */
+    const up=k==="pt"?45:0,ux=Math.sin(up*D2R),uy=Math.cos(up*D2R);
+    const hip=k==="pt"?[0,2.0]:[0,2.13],shp=[hip[0]+ux*TO,hip[1]+uy*TO];
+    spine=[hip,L2(hip,shp,.34),L2(hip,shp,.7),shp].map(q=>[q[0],-q[1]]);bk=[-uy,-ux];
+    head={c:V3(add(shp,[ux*(.12+HD),uy*(.12+HD)]),0),r:HD};
+    const th=lerp(k==="pt"?4:8,88,s)*D2R;[-1,1].forEach(sg=>{const S0=V3(shp,sg*Z.s),E=[S0[0],S0[1]+UA*Math.cos(th),sg*(Z.s+UA*Math.sin(th))],W2=[S0[0]+(k==="side"?.05:0),S0[1]+(UA+FA)*Math.cos(th),sg*(Z.s+(UA+FA)*Math.sin(th))];
+      const nm=sg<0?"L":"R";pts["s"+nm]=S0;pts["e"+nm]=E;pts["w"+nm]=W2;if(sg>0){pairs.push([f.m.hand,W2],[f.m.elbow,E],[f.m.sh,S0]);}props.push({t:"db",c:W2});});
+    const kn=k==="pt"?[-.05,.95]:[0,1.1],an=k==="pt"?[-.45,AY]:[0,AY];
+    [-1,1].forEach(sg=>{const nm=sg<0?"L":"R";pts["h"+nm]=V3(hip,sg*.15);pts["k"+nm]=V3(kn,sg*.18);pts["a"+nm]=V3(an,sg*.22);pts["t"+nm]=V3(add(an,[.3,-.02]),sg*.25);});
+    if(k==="pt"){const fr=[uy,-ux];const p0=add(hip,[fr[0]*.2,fr[1]*.2]),p1=add(shp,[fr[0]*.2,fr[1]*.2]);props.push({t:"slab",a:V3(p0,0),b:V3(p1,0),hz:.3,w:.12,d:-99},{t:"line",a:V3(add(p0,[.25,.1]),.25),b:V3([.75,0],.25),w:.08},{t:"line",a:V3(add(p0,[.25,.1]),-.25),b:V3([.75,0],-.25),w:.08});}
+  }else{
+    const hip=f.J[0],shp=f.J[f.J.length-1];spine=f.J.map(q=>[q[0],-q[1]]);const n=f.SP?f.SP.n:[-1,0];bk=[n[0],-n[1]];
+    head=f.H.length?{c:V3(f.H[0],0),r:HD}:null;
+    const eq=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])<.02,segs=f.L.map((q,i)=>[...q,i]).filter(q=>q[3]!=="x"),used=new Set();
+    const walk=(root,far,arm)=>{const R={};let cur=root,lev=0;
+      for(;lev<3;lev++){const sg=segs.find(q=>!used.has(q[4])&&!!q[2]===far&&(eq(q[0],cur)||eq(q[1],cur))&&(lev>0||(arm?(q[3]!=="th"&&q[3]!=="sh"&&q[3]!=="ft"):(q[3]!=="ua"&&q[3]!=="fa"))));if(!sg)break;used.add(sg[4]);
+        const nx=eq(sg[0],cur)?sg[1]:sg[0];let role=sg[3]==="th"?"k":sg[3]==="sh"?"a":sg[3]==="ft"?"t":sg[3]==="ua"?"e":sg[3]==="fa"?"w":arm?["e","w","w"][lev]:["k","a","t"][lev];
+        if(role==="a"&&!R.k)R.k=L2(cur,nx,.5);if(R[role])break;R[role]=nx;cur=nx;}return R;};
+    const chains=[];const nearL=[],farL=[];
+    for(let i=0;i<2;i++){const c=walk(hip,false,false);if(c.k)nearL.push(c);}
+    const nearA=walk(shp,false,true),farA=walk(shp,true,true);const farLg=walk(hip,true,false);
+    const leg=nearL[0]||farLg,legF=ASYM[k]&&farLg.k?farLg:(nearL[1]||leg);
+    const armF=ASYM[k]&&farA.e?farA:nearA;
+    const put=(c,sg,isArm)=>{const nm=sg<0?"L":"R";if(isArm){pts["s"+nm]=V3(shp,sg*Z.s);if(c.e)pts["e"+nm]=V3(c.e,sg*Z.e);if(c.w)pts["w"+nm]=V3(c.w,sg*Z.w);if(sg>0){c.e&&pairs.push([c.e,pts["e"+nm]]);c.w&&pairs.push([c.w,pts["w"+nm]]);pairs.push([shp,pts["s"+nm]]);}}
+      else{pts["h"+nm]=V3(hip,sg*Z.h);if(c.k)pts["k"+nm]=V3(c.k,sg*Z.k);if(c.a)pts["a"+nm]=V3(c.a,sg*Z.a);if(c.t)pts["t"+nm]=V3(c.t,sg*Z.t);if(sg>0){c.k&&pairs.push([c.k,pts["k"+nm]]);c.a&&pairs.push([c.a,pts["a"+nm]]);pairs.push([hip,pts["h"+nm]]);}}};
+    if(nearA.e)put(nearA,1,true);if(armF.e)put(armF,-1,true);if(leg&&leg.k)put(leg,1,false);if(legF&&legF.k)put(legF,-1,false);
+    /* 道具 */
+    const pz=PZ[k]||{};let li=0,ri=0;
+    f.R.forEach(r=>{if(r[0]==="r"){const hz=(pz.r&&pz.r[ri])||.35;ri++;props.push({t:"box",b:[r[1],r[3],-r[4],-r[2],-hz,hz]});}
+      else if(r[0]==="l"){const L=(pz.l&&pz.l[li])||{};li++;const a1=[r[1][0],-r[1][1]],b1=[r[2][0],-r[2][1]];
+        if(L.pair)[-1,1].forEach(sg=>props.push({t:"line",a:[...a1,sg*L.pair],b:[...b1,sg*L.pair],w:r[3]}));
+        else if(L.zb){const x=pts.wR?pts.wR[0]:(a1[0]+b1[0])/2;props.push({t:"line",a:[x,a1[1],-L.zb],b:[x,a1[1],L.zb],w:r[3]});}
+        else if(L.slab)props.push({t:"slab",a:[...a1,0],b:[...b1,0],hz:L.slab,w:r[3],d:-99});
+        else props.push({t:"line",a:[...a1,0],b:[...b1,0],w:r[3]});}
+      else if(r[0]==="p"){const c=[r[1][0],-r[1][1]];props.push({t:"line",a:[...c,-1.15],b:[...c,0],w:.07,c:"#888"},{t:"line",a:[...c,0],b:[...c,1.15],w:.07,c:"#888"},{t:"plate",c:[...c,-.95],r:.42},{t:"plate",c:[...c,.95],r:.42});}
+      else if(r[0]==="d"){const atH=nearA.w&&eq(r[1],nearA.w);if(atH){props.push({t:"db",c:pts.wR});if(!ASYM[k]&&pts.wL)props.push({t:"db",c:pts.wL});}else props.push({t:"db",c:V3(r[1],0)});}});
+    if(pz.g&&pts.wL&&pts.wR){if(pz.g==="bar")props.push({t:"line",a:pts.wL,b:pts.wR,w:.06,c:"#888"});else{const c=[pts.wR[0]+.18,pts.wR[1],0];props.push({t:"line",a:c,b:pts.wL,w:.04,c:"#888"},{t:"line",a:c,b:pts.wR,w:.04,c:"#888"});}}
+  }
+  const m3={};for(const nm in f.m){const q=f.m[nm];if(!q||!q.length)continue;const hit=pairs.find(([a2])=>a2&&Math.hypot(a2[0]-q[0],a2[1]-q[1])<.06);m3[nm]=hit?hit[1]:V3(q,0);}
+  return{pts,spine,bk,head,props,m3,fwd:[-bk[0],-bk[1]]};}
+/* 「後ろ」は背中が見える側から。寝ている種目は足の側から */
+const SGN={},FRONT={inc:1,sp:1,pup:1},BVK={side:1,pt:1};
+function angOf(k,i){if(BVK[k])return i===0?.001:i===1?50:0;if(!i)return 0;if(SGN[k]==null){const g=g3(k,.5,0);let sg=1;if(g){const fx=g.fwd[0];if(Math.abs(fx)>.5)sg=fx>0?1:-1;else{const sp=g.spine;sg=sp[sp.length-1][0]>sp[0][0]?1:-1;}}SGN[k]=FRONT[k]?-sg:sg;}return SGN[k]*(i===1?50:90);}
+function lying(k){const g=g3(k,.5,0);return g&&Math.abs(g.fwd[0])<=.5;}
+const BOX3={};
+function bbox3(k,a){const key=k+"@"+a;if(BOX3[key])return BOX3[key];const ext={x0:9,x1:-9,y0:9,y1:-9};
+  for(let i=0;i<16;i++){const g=g3(k,i/16,a);if(!g)return null;BF.prop3(a,g.props,ext);BF.view3({T:TO,a,spine:g.spine,bk:g.bk,pts:g.pts,head:g.head,ext});if(g.head){ext.y0=Math.min(ext.y0,g.head.c[1]-HD);}}
+  const pad=.3,floor=ext.y1>-.25;if(floor)ext.y1=.08;
+  return BOX3[key]={x:ext.x0-pad,y:ext.y0-pad,w:ext.x1-ext.x0+2*pad,h:ext.y1-ext.y0+2*pad,floor};}
+function fig3(k,p,ring,lab,a){const g=g3(k,p,a);if(!g)return null;const b=bbox3(k,a);
+  let h=b.floor?`<rect x="${b.x}" y="0" width="${b.w}" height="${b.h}" fill="var(--prop)" opacity=".35"/>`:"";
+  h+=BF.view3({T:TO,a,spine:g.spine,bk:g.bk,pts:g.pts,head:g.head,hot:HOTG[k]||[],glow:osc(p),lab:!!lab,props:BF.prop3(a,g.props)});
+  if(ring&&g.m3[ring]){const A=a*D2R,q=g.m3[ring],x=q[0]*Math.cos(A)+q[2]*Math.sin(A),y=q[1],r=.3*(1+.12*Math.sin(performance.now()/1000*7.5));h+=`<circle cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="${(r+.04).toFixed(3)}" fill="none" stroke="#141413" stroke-width=".03"/><circle cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="${r.toFixed(3)}" fill="none" stroke="#ffd400" stroke-width=".06"/>`;}
+  const px=lab?.7:0;return{h,vb:`${(b.x-px).toFixed(2)} ${b.y.toFixed(2)} ${(b.w+2*px).toFixed(2)} ${b.h.toFixed(2)}`};}
+const angBtns=k=>NO3[k]?"":`<div class="angs" role="group" aria-label="見る向き">${ANGN.map((n,i)=>`<button type="button" data-ang="${i}" aria-pressed="${ANG===i}">${i===2&&!BVK[k]?(FRONT[k]?"前":lying(k)?"足側":n):n}</button>`).join("")}</div>`;
+window.__gfig=(k,p,a)=>figSVG(k,p,null,false,angOf(k,a));
+function setAng(i){ANG=i;store.set("gym-ang",i);document.querySelectorAll(".angs [data-ang]").forEach(b=>{b.setAttribute("aria-pressed",+b.dataset.ang===i?"true":"false")});document.querySelectorAll("svg.anim").forEach(sv=>delete sv.dataset.vb);}
 
 /* フォームチェック：正しい形と、よくある間違いを交互に。t: shr=肩がすくむ / round=背中が丸まる / lean=上体の傾き・反動(deg) */
 const GB={
@@ -3091,7 +3314,7 @@ $("days").innerHTML=Object.keys(DAYS).map(k=>`<button class="day" role="tab" typ
 const fcH=k=>{const G=GB[k];if(!G)return "";const sv=(G.t==="lean"&&!G.d)?"":`<svg class="cmp" data-k="${k}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>`;return `<div class="fc">${sv}<div><h5>フォームチェック</h5><p class="ok">${G.ok}</p><p class="ng">${G.ng}</p><p class="how">${G.how}</p></div></div>`};
 function item(e){
   const pts=`<ul class="pts">${P[e.k].map(x=>`<li>${x}</li>`).join("")}</ul>`;
-  const fig=`<svg class="anim" data-k="${e.k}" data-id="j-${e.id}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>`;
+  const fig=`<div class="figw"><svg class="anim" data-k="${e.k}" data-id="j-${e.id}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>${angBtns(e.k)}</div>`;
   if(e.r==="warm")return `<li class="ex r-warm" id="j-ex-${e.id}"><div class="tm"><span class="t">${clock(e.t0)}</span><div class="no">準備</div></div><div class="exb"><h4>${e.n}</h4><div class="sr"><span class="tag" style="white-space:normal">${e.m}分 ・ ${e.set}</span></div>${fig}${pts}${fcH(e.k)}</div></li>`;
   const dots=Array.from({length:e.sets},(_,i)=>`<button class="dot" type="button" aria-pressed="${!!D.on[e.id+"-"+i]}" data-dot="${e.id}-${i}" aria-label="${e.n} ${i+1}セット目">${i+1}</button>`).join("");
   const kg=e.r==="jump"?"":`<label class="kg">重さ<input id="j-kg-${e.id}" inputmode="decimal" data-kg="${esc(e.n)}" value="${esc(W[e.n]||"")}" placeholder="—">kg</label>`;
@@ -3193,8 +3416,10 @@ function ldraw(){
   $("ldays").style.display=S.total>0&&!done?"none":"flex";
   $("lname").textContent=e.n;
   $("lsetl").innerHTML=p.t==="warm"?"ジムに着いたらまずここから":p.wu?`本番の前に <b>${p.wu===1?"休憩":p.wu}</b>`:p.set?`セット <b>${p.set} / ${p.sets}</b> ・ <b>${e.reps}回</b>${p.pair?" ・ 交互":""}`:`${e.sets}セット × ${e.reps}回`;
-  $("lclab").textContent=p.t==="work"&&!p.wu?"このセットの目安 残り":"残り";
-  const c=$("lclock");c.textContent=fmt(p.d+S.ext-S.el);c.classList.toggle("rest",p.t==="rest");
+  const c=$("lclock"),left=fmt(p.d+S.ext-S.el);c.classList.toggle("rest",p.t==="rest");
+  if(p.t==="work"){const rp=p.wu?((/×(\d+)回/.exec(p.wu)||[])[1]||""):short(e.reps);
+    $("lclab").innerHTML='<span class="mode rep">回数で数える</span>';c.innerHTML=`${rp}<small>回</small>`;$("lhint").textContent=`目安 あと${left}・終わったら ▶`;}
+  else{$("lclab").innerHTML=`<span class="mode ${p.t==="rest"?"rs":"tm"}">${p.t==="rest"?"休憩":p.t==="move"?"準備":"ウォームアップ"}</span>`;c.textContent=left;$("lhint").textContent="時間で進む・残り";}
   const pi=Math.floor(S.el/6)%3;
   const nx=p.t==="rest"&&p.pairRest?p.e:e;
   $("lmsg").innerHTML=p.t==="warm"?`<span class="lab">今やること</span><b>${p.txt}</b>`:p.t==="move"?`<span class="lab">準備</span>${p.txt}`:p.t==="rest"?`<span class="lab">次のセットで意識する</span><b>${pi+1}</b>　${P[nx.k][pi]}`:`<span class="lab">ポイント ${pi+1}/3</span>${P[e.k][pi]}`;
@@ -3218,14 +3443,15 @@ function tick(){window.runLock&&runLock('gym',!!S.run&&VIEW==="live");
   }
   const t=performance.now()/1000,fdt=Math.min(.1,t-lastT);lastT=t;
   const vis=$("main").offsetParent!==null;
-  if(!vis){}else if(VIEW==="live"){ldraw();phL=(phL+fdt*speedL/(PER[kL]||2.6))%1;const f=figSVG(kL,RM.matches?.5:phL,ringL,true);const sv=$("lsvg");sv.setAttribute("viewBox",f.vb);sv.innerHTML=f.h;}
-  else if(VIEW==="today"){const pi=Math.floor(t/3)%3;document.querySelectorAll("#j-day svg.anim").forEach(sv=>{const k=sv.dataset.k;const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const ph=RM.matches?.5:(t/(PER[k]||2.6))%1;const f=figSVG(k,ph,RING[k][pi]);if(!sv.dataset.vb){sv.setAttribute("viewBox",f.vb);sv.dataset.vb=1;}sv.innerHTML=f.h;sv.closest(".exb").querySelectorAll("#prog-gym .pts li").forEach((li,i)=>li.classList.toggle("on",i===pi&&!!RING[k][pi]));});
+  if(!vis){}else if(VIEW==="live"){ldraw();phL=(phL+fdt*speedL/(PER[kL]||2.6))%1;const la=$("lang");if(la.dataset.k!==kL){la.dataset.k=kL;la.innerHTML=angBtns(kL);}const f=figSVG(kL,RM.matches?.5:phL,ringL,true,angOf(kL,ANG));const sv=$("lsvg");sv.setAttribute("viewBox",f.vb);sv.innerHTML=f.h;}
+  else if(VIEW==="today"){const pi=Math.floor(t/3)%3;document.querySelectorAll("#j-day svg.anim").forEach(sv=>{const k=sv.dataset.k;const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const ph=RM.matches?.5:(t/(PER[k]||2.6))%1;const f=figSVG(k,ph,RING[k][pi],false,angOf(k,ANG));if(sv.dataset.vb!==String(ANG)){sv.setAttribute("viewBox",f.vb);sv.dataset.vb=ANG;}sv.innerHTML=f.h;sv.closest(".exb").querySelectorAll("#prog-gym .pts li").forEach((li,i)=>li.classList.toggle("on",i===pi&&!!RING[k][pi]));});
     const cy=t%6,ca=cy<2.4?0:cy<2.9?(cy-2.4)/.5:cy<5.5?1:1-(cy-5.5)/.5;document.querySelectorAll("svg.cmp[data-k]").forEach(sv=>{const k=sv.dataset.k;const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const ph=RM.matches?.5:(t/(PER[k]||2.6))%1;const f=cmpSVG(k,ph,ca);if(!f)return;sv.setAttribute("viewBox",f.vb);sv.innerHTML=f.h;});}
   requestAnimationFrame(tick);
 }
 
 /* ================= events ================= */
 document.addEventListener("click",ev=>{if(!ev.target.closest||!ev.target.closest("#prog-gym"))return;
+  {const ab=ev.target.closest(".angs [data-ang]");if(ab){setAng(+ab.dataset.ang);return;}}
   const tb=ev.target.closest("[data-view]");if(tb){view(tb.dataset.view);window.scrollTo(0,Math.max(0,$("main").getBoundingClientRect().top+scrollY-58));return;}
   const dot=ev.target.closest("[data-dot]");if(dot){const k=dot.dataset.dot;if(D.on[k])delete D.on[k];else D.on[k]=1;store.set("gym-dots",D);dot.setAttribute("aria-pressed",D.on[k]?"true":"false");const[ei,si]=k.split("-").map(Number);gmark(EX[ei],si,!!D.on[k]);return;}
   const gl=ev.target.closest("[data-golive]");if(gl){if(S.day!==gl.dataset.golive||S.i>=PH.length)setDay(gl.dataset.golive);view("live");return;}
