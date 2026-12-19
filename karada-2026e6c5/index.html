@@ -619,6 +619,17 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .pg{display:block}
 .tk a{color:var(--acc)}
 @media(max-width:600px){.tk .hint{display:none}}
+/* ダブルタップ拡大を止める */
+*{touch-action:manipulation}
+/* 実施中は画面を固定(背景スクロールとバウンスを止める) */
+html.lock,html.lock body{overflow:hidden;overscroll-behavior:none}
+html.lock body{position:fixed;left:0;right:0;width:100%}
+html.lock-gym #prog-gym .live{position:fixed;inset:0;z-index:45;height:auto;min-height:0;background:var(--bg);padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+html.lock-back #prog-back .player{position:fixed;inset:0;z-index:45;border-radius:0;border:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+html.lock-back #prog-back .stage{flex:1 1 auto;max-height:none;aspect-ratio:auto;min-height:0}
+html.lock-back #prog-back .fc{display:none}
+html.lock-pos #prog-pos .player{position:fixed;inset:0;z-index:45;border-radius:0;border:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+html.lock-pos #prog-pos .player .fig{flex:1 1 auto;min-height:0;max-height:52vh;width:100%}
 /* 撮影タブの中の3D図 */
 #pg-shoot .howto{margin:18px 0 6px}
 #pg-shoot .howto .card{background:var(--panel)}
@@ -2323,7 +2334,7 @@ function fig(key,ms){
 }
 const svg=$('fig');
 const csvg=$('cfig');
-function loop(now){if(!S.paused){svg.innerHTML=fig(cur,now-t0);csvg.innerHTML=cfig(cur,now-t0)}requestAnimationFrame(loop)}
+function loop(now){window.runLock&&runLock('back',!S.paused&&S.ph!=='idle'&&S.ph!=='done');if(!S.paused){svg.innerHTML=fig(cur,now-t0);csvg.innerHTML=cfig(cur,now-t0)}requestAnimationFrame(loop)}
 
 /* program */
 const per=it=>(EX[it.ex].per||3.5);
@@ -2798,7 +2809,7 @@ function drawD(i,ms){const D=DAY[i],T=5600,t=ms%T,k=t<2400?0:t<2800?(t-2400)/400
  return D.draw(P,bad)+D.ov(P,bad)+tg+`<rect x="6" y="6" rx="10" height="22" width="${(lab.length*12.5+16).toFixed(0)}" fill="${col}"/><text x="14" y="22" font-size="12.5" font-weight="800" fill="#fff">${lab}</text>`;}
 $("dlist").innerHTML=DAY.map((D,i)=>`<div class="dcard"><svg viewBox="0 0 240 200" data-d="${i}" aria-hidden="true">${drawD(i,1000)}</svg><div class="tx"><span class="when">${D.when}</span><h3>${D.t}</h3><p class="ok">${D.ok}</p><p class="ng">${D.ng}</p><p class="mus"><b class="mh">力を入れる</b>${D.in}</p><p class="off"><b class="mh">抜く</b>${D.off}</p><p class="feel">${D.feel}</p></div></div>`).join("");
 const RM=matchMedia("(prefers-reduced-motion: reduce)");const t0=performance.now();
-(function loop(now){const vis=$("bfig").getClientRects().length>0;if(vis){const t=RM.matches?1500:now-t0;$("bfig").innerHTML=drawB(BED[cur],t);$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawB(BED[+sv.dataset.f],t);});document.querySelectorAll("svg[data-d]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawD(+sv.dataset.d,t);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=scapCheck(t);});}requestAnimationFrame(loop);})(performance.now());
+(function loop(now){window.runLock&&runLock('pos',!!B.run);const vis=$("bfig").getClientRects().length>0;if(vis){const t=RM.matches?1500:now-t0;$("bfig").innerHTML=drawB(BED[cur],t);$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawB(BED[+sv.dataset.f],t);});document.querySelectorAll("svg[data-d]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawD(+sv.dataset.d,t);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=scapCheck(t);});}requestAnimationFrame(loop);})(performance.now());
 renderList();$("bcap").textContent=BED[0].cap;$("bfig").innerHTML=drawB(BED[0],2400);
 
 /* 週の回し方・器具・根拠 */
@@ -3196,7 +3207,7 @@ function ldraw(){
 
 /* ================= loop ================= */
 let lastW=Date.now(),beeped=-1,lastSave=0,phL=0,lastT=performance.now()/1000;
-function tick(){
+function tick(){window.runLock&&runLock('gym',!!S.run&&VIEW==="live");
   let dt=Math.min(3600,(Date.now()-lastW)/1000);lastW=Date.now();
   if(S.run&&S.i<PH.length){
     S.total+=dt;
@@ -3242,6 +3253,13 @@ render();lbar();view("today");glog();requestAnimationFrame(tick);
 </script>
 <script>
 {
+/* 実施中の画面固定: 各ページが毎フレーム runLock(名前, 実施中か) を呼ぶ */
+{let cur=null,y=0;const H=document.documentElement;
+ const stop=e=>{if(cur)e.preventDefault()};document.addEventListener("touchmove",stop,{passive:false});
+ window.runLock=(k,on)=>{const want=on?k:(cur===k?null:cur);if(want===cur)return;
+  if(cur){H.classList.remove("lock","lock-"+cur);document.body.style.top="";window.scrollTo(0,y);}
+  cur=want;if(cur){y=window.scrollY;document.body.style.top=(-y)+"px";H.classList.add("lock","lock-"+cur);}};}
+
 const TABS=["home","body","shoot","train"],OLD={howto:"shoot",guide:"shoot",back:"train",gym:"train",pos:"train",daily:"train"};
 const sw=[...document.querySelectorAll(".progsw button")];
 function prog(p,keep){if(!["gym","back","pos"].includes(p))p="gym";
