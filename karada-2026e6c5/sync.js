@@ -23,9 +23,9 @@ function enqueue(c,id){const k=c+"/"+id;queue=queue.filter(x=>x!==k);queue.push(
 
 // ---- 表示(同期の状態) ----
 let pill;function ui(state,text){if(!pill){pill=document.createElement("button");pill.type="button";
- pill.style.cssText="position:fixed;z-index:2147483000;left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));font:600 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;border:0;color:#fff;box-shadow:0 2px 8px #0004";
+ pill.style.cssText="position:relative;display:block;margin:28px auto calc(20px + env(safe-area-inset-bottom));font:600 12px/1 system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:0;color:#fff";
  pill.onclick=setup;(document.body||document.documentElement).appendChild(pill)}
- pill.hidden=state==="ok";pill.textContent=text;pill.style.background=state==="err"?"#c0392b":state==="busy"?"#1d4a5a":"#ff2e7e"}
+ pill.style.display=state==="ok"?"none":"block";pill.textContent=text;pill.style.background=state==="err"?"#c0392b":state==="busy"?"#1d4a5a":"#ff2e7e"}
 function status(){if(!tok)return ui("none","記録の同期: 未設定(タップ)");if(queue.length)return ui("busy","同期待ち "+queue.length+"件");ui("ok","")}
 async function setup(){const t=prompt(tok?"GitHubトークンを貼り直す(空で解除)":"GitHubのトークンを貼り付けてください(karada-data 用)",""+(tok?"":""));
  if(t===null)return;const v=t.trim();
