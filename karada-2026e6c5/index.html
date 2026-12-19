@@ -668,6 +668,83 @@ html.lock-back #prog-back .stage{min-height:42svh}
 html.lock-back #prog-back .cue{font-size:13px;line-height:1.45;margin:4px 0}
 html.lock-back #prog-back .btns{flex-wrap:nowrap;gap:6px}
 html.lock-back #prog-back .btns button{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;font-size:13px}
+
+/* ===== 一番上のスタートと「解説」 ===== */
+.trhead .progsw{display:none}
+.trhead{padding:10px max(5vw,16px) 0}.trhead .backhome{margin:0}
+.kaiTop{max-width:720px;margin:0 auto;padding:12px max(5vw,16px) 4px}
+#pg-train .kaiTop .bigGo{opacity:1;filter:none;color:#fff!important;font:900 26px "Zen Kaku Gothic New",sans-serif!important}
+.bigGo{display:flex;align-items:center;justify-content:center;width:100%;min-height:76px;border:0;border-radius:20px;background:var(--prim);color:#fff;font:900 26px "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;cursor:pointer}
+.bigGo:focus-visible{outline:3px solid #ff2e7e;outline-offset:3px}
+.todayL{margin:10px 2px 0;font-size:15px;line-height:1.5;color:var(--mute);text-align:center;font-weight:700}
+details.kai{margin-top:22px;border-top:1px solid var(--line)}
+details.kai>summary{list-style:none;cursor:pointer;max-width:720px;margin:0 auto;padding:16px max(5vw,16px);font:700 18px "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
+details.kai>summary::-webkit-details-marker{display:none}
+details.kai>summary::before{content:"▶";display:inline-block;width:1.4em;font-size:.8em;color:var(--mute)}
+details.kai[open]>summary::before{content:"▼"}
+details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margin-left:8px}
+#prog-gym .tabbar{position:static}
+#prog-gym .tb[data-view=live]{display:none}
+#prog-gym .tabbar{grid-template-columns:repeat(3,1fr)}
+#prog-back .main .player{display:none}
+#prog-back .main{grid-template-columns:minmax(0,1fr)!important}
+#prog-pos .bed .player{display:none}
+/* ===== 実施中の画面(3つ共通) ===== */
+#runp{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color-scheme:dark;color:#fff;background:linear-gradient(180deg,#14566b 0%,#0a3443 45%,#06222e 100%);padding:max(6px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));font-family:"Zen Kaku Gothic New",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;
+ --muted:#5d6d72;--mut:#5d6d72;--card:#fff;--vol:#e2e8ea;--prop:#b4c2c7;--jump:#ffd400;--A:#d7262e;--B:#1f5fd1;--C:#1f9d55;--floor:#06222e;--co:#0e6e8c;--coT:#eaf6fa;--hot:#ff2e7e;--steel:#8aa3ad}
+#runp button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#runp button:focus-visible{outline:3px solid #ff2e7e;outline-offset:2px;border-radius:12px}
+#runp svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rp-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:48px}
+.rp-top button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.rp-ctx{text-align:center;font-size:13px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-art{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0 14px;container-type:size}
+.rp-card{position:relative;width:min(100cqw,100cqh*1.08);height:min(100cqh,100cqw/1.08);border-radius:14px;overflow:hidden;color-scheme:light;background:#eef4f6;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.rp-card svg{position:absolute;inset:0;width:100%;height:100%}
+.rp-meta{display:flex;align-items:flex-end;gap:12px;min-height:76px}
+.rp-meta .t{flex:1 1 auto;min-width:0}
+.rp-title{font:800 22px/1.25 "Zen Kaku Gothic New",sans-serif;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-sub{font-size:14px;line-height:1.45;opacity:.72;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rp-big{flex:none;text-align:right;line-height:1}
+.rp-big b{display:block;font:700 46px/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.rp-big b small{font:700 16px "Zen Kaku Gothic New",sans-serif;margin-left:2px;opacity:.85}
+.rp-m{display:inline-block;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.rp-m.rep{background:#ff7a1a}.rp-m.time{background:#2f7fe0}.rp-m.keep{background:#2f7fe0}.rp-m.rest,.rp-m.off{background:rgba(255,255,255,.22)}.rp-m.ready{background:#8a5cf0}
+.rp-bar{margin-top:14px}
+.rp-track{position:relative;height:4px;border-radius:4px;background:rgba(255,255,255,.25)}
+.rp-fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#fff}
+.rp-fill::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#fff}
+.rp-times{display:flex;justify-content:space-between;font:500 12px "Space Grotesk",sans-serif;opacity:.7;margin-top:8px;font-variant-numeric:tabular-nums}
+.rp-ctl{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:14px;margin-top:10px}
+.rp-ctl .sm{width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;opacity:.9}
+.rp-ctl .sm.l{justify-self:start}.rp-ctl .sm.r{justify-self:end}
+.rp-ctl .sm svg.i{width:22px;height:22px}
+.rp-ctl .sk{width:56px;height:56px;display:flex;align-items:center;justify-content:center}
+.rp-ctl .sk svg{width:34px;height:34px;fill:#fff}
+.rp-main{width:76px;height:76px;border-radius:50%;background:#fff!important;color:#06222e!important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.rp-main svg{width:34px;height:34px}
+.rp-main.check{background:#ff7a1a!important;color:#fff!important}
+.rp-foot{min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.rp-foot .pm{width:46px;height:40px;border-radius:99px;background:rgba(255,255,255,.14)!important;font-size:22px!important;font-weight:700}
+.rp-foot .lb{font-size:13px;opacity:.75}
+.rp-foot .ex{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.14)!important;font-size:14px!important;font-weight:700}
+.rp-toast{position:absolute;left:50%;top:calc(max(6px,env(safe-area-inset-top)) + 52px);transform:translateX(-50%);background:#ff2e7e;color:#fff;font-size:14px;font-weight:800;padding:9px 16px;border-radius:99px;white-space:nowrap;z-index:3}
+.rp-shade{position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:4}
+.rp-sheet{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#f6fafb;color:#0c2a35;color-scheme:light;border-radius:18px 18px 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom));z-index:5}
+.rp-sheet .hd{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-8px;background:#f6fafb;padding:6px 0;margin-bottom:4px}
+.rp-sheet .hd b{font-size:15px}
+.rp-sheet .hd button{min-height:40px;padding:0 14px;border-radius:99px;background:#dde9ee!important;color:#0c2a35!important;font-weight:700;font-size:14px}
+.rp-sheet h3{font:800 20px/1.3 "Zen Kaku Gothic New",sans-serif;margin:4px 0 8px}
+.rp-sheet h4{font-size:16px;margin:18px 0 6px}
+.rp-sheet ul,.rp-sheet ol{padding-left:1.3em;margin:6px 0;line-height:1.6;font-size:15px}
+.rp-sheet li{margin:4px 0}
+.rp-sheet p{font-size:15px;line-height:1.6;margin:6px 0}
+.rp-sheet .rp-mus{background:#ffe8ef;border-radius:10px;padding:8px 12px}
+.rp-sheet .rp-ok::before{content:"○ ";color:#1f9d55;font-weight:900}.rp-sheet .rp-ng::before{content:"✕ ";color:#d7262e;font-weight:900}
+.rp-sheet .rp-lim{font-weight:700;color:#d7262e}
+.rp-sheet svg.rp-anim{display:block;width:100%;max-width:420px;aspect-ratio:6/5;background:#eef4f6;border-radius:12px;margin:6px auto}
+@media(min-width:761px){#runp{padding-left:max(18px,calc(50vw - 300px));padding-right:max(18px,calc(50vw - 300px))}}
+@media(max-height:620px){.rp-meta{min-height:64px}.rp-big b{font-size:38px}.rp-main{width:64px;height:64px}.rp-foot{min-height:44px}}
 /* 撮影タブの中の3D図 */
 #pg-shoot .howto{margin:18px 0 6px}
 #pg-shoot .howto .card{background:var(--panel)}
@@ -860,8 +937,15 @@ html.lock-back #prog-back .btns button{flex:1 1 0;min-width:0;padding-left:4px;p
 <div class="progsw" role="group" aria-label="メニュー"><button type="button" data-prog="gym" aria-pressed="true">ジム<small>月水金・デッドリフトと姿勢</small></button><button type="button" data-prog="back" aria-pressed="false">自室<small>土・懸垂と姿勢</small></button><button type="button" data-prog="pos" aria-pressed="false">朝ベッド<small>毎朝10分</small></button></div>
 </div></div>
 <div id="prog-gym">
+<div class="kaiTop"><button class="bigGo" type="button" data-start="gym">▶ スタート</button><p class="todayL" id="tl-gym"></p></div>
+<details class="kai"><summary>解説<small>日の選び方・種目と回数・地図・重さ・記録</small></summary>
 <div class="shell">
 <header class="hdr"><h1 class="disp">週3ジム</h1><span>筋肥大＋ジャンプ力・1回45分</span></header>
+<nav class="tabbar" role="tablist" aria-label="画面の切り替え">  <button class="tb" type="button" role="tab" data-view="today"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>メニュー</button>
+  <button class="tb" type="button" role="tab" data-view="live"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>ライブ</button>
+  <button class="tb" type="button" role="tab" data-view="map"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>地図</button>
+  <button class="tb" type="button" role="tab" data-view="weight"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6h4v-4h4V6h4"/></svg>重さ</button>
+</nav>
 <main id="j-main">
   <section class="view" id="j-v-today" data-v="today">
     <div class="pad">
@@ -942,15 +1026,12 @@ html.lock-back #prog-back .btns button{flex:1 1 0;min-width:0;padding-left:4px;p
     </div>
   </section>
 </main>
-<nav class="tabbar" role="tablist" aria-label="画面の切り替え">
-  <button class="tb" type="button" role="tab" data-view="today"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>メニュー</button>
-  <button class="tb" type="button" role="tab" data-view="live"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>ライブ</button>
-  <button class="tb" type="button" role="tab" data-view="map"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>地図</button>
-  <button class="tb" type="button" role="tab" data-view="weight"><svg viewBox="0 0 24 24"><path d="M4 20h4v-6h4v-4h4V6h4"/></svg>重さ</button>
-</nav>
 </div>
+</details>
 </div>
 <div id="prog-back" hidden>
+<div class="kaiTop"><button class="bigGo" type="button" data-start="back">▶ スタート</button><p class="todayL" id="tl-back"></p></div>
+<details class="kai"><summary>解説<small>メニューとレベル・種目・記録・回し方</small></summary>
 <header class="band"><div class="wrap">
   <div>
     <h2 class="ptitle">自室トレ</h2>
@@ -970,7 +1051,7 @@ html.lock-back #prog-back .btns button{flex:1 1 0;min-width:0;padding-left:4px;p
       <div class="r1"><div><p class="exn" id="b-exn"></p><div class="si" id="b-si"></div></div><div class="big" id="b-big"></div></div>
       <ul class="cue" id="b-cue"></ul>
       <div class="stp" id="b-stp" hidden><span>できた回数</span><button id="b-minus" aria-label="1回減らす">−</button><output id="b-rv">0</output><button id="b-plus" aria-label="1回増やす">＋</button></div>
-      <div class="btns"><button class="go" id="b-go">スタート</button><button id="b-skip" hidden>スキップ</button><button id="b-add" hidden>＋15秒</button><button id="b-pause" hidden>一時停止</button><button id="b-quit" hidden>途中でやめる</button><button id="b-vo">音 オン</button></div>
+      <div class="btns"><button class="go" id="b-go">スタート</button><button id="b-skip" hidden>スキップ</button><button id="b-add" hidden>＋15秒</button><button id="b-pause" hidden>一時停止</button><button id="b-quit" hidden>途中でやめる</button><button id="b-close" hidden>閉じる</button><button id="b-vo">音 オン</button></div>
       <div class="bar"><i id="b-pg"></i></div>
     </div>
   </div>
@@ -1029,8 +1110,11 @@ html.lock-back #prog-back .btns button{flex:1 1 0;min-width:0;padding-left:4px;p
     </ul>
   </section>
 </div></div>
+</details>
 </div>
 <div id="prog-pos" hidden>
+<div class="kaiTop"><button class="bigGo" type="button" data-start="pos">▶ スタート</button><p class="todayL" id="tl-pos"></p></div>
+<details class="kai"><summary>解説<small>3種目のやり方・日中のくせ・根拠</small></summary>
 <!DOCTYPE html>
 <html lang="ja"><head>
 
@@ -1063,9 +1147,21 @@ html.lock-back #prog-back .btns button{flex:1 1 0;min-width:0;padding-left:4px;p
 
 
 </body></html>
+</details>
 </div>
 </section>
 </main>
+<div id="runp" hidden role="dialog" aria-modal="true" aria-label="実施中">
+<div class="rp-top"><button data-rp="close" aria-label="閉じる"><svg viewBox="0 0 24 24" class="i"><path d="M6 9l6 6 6-6"/></svg></button><div class="rp-ctx"></div><button data-rp="info" aria-label="解説"><svg viewBox="0 0 24 24" class="i" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+<div class="rp-art"><div class="rp-card"><svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div></div>
+<div class="rp-meta"><div class="t"><h2 class="rp-title"></h2><div class="rp-sub"></div></div><div class="rp-big"></div></div>
+<div class="rp-bar"><div class="rp-track"><div class="rp-fill"></div></div><div class="rp-times"><span class="rp-l"></span><span class="rp-r"></span></div></div>
+<div class="rp-ctl"><button class="sm l" data-rp="snd" aria-label="音"></button><button class="sk" data-rp="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="2.6" height="14" rx="1"/><path d="M19.5 5.6v12.8a.8.8 0 0 1-1.2.7L9 12.7a.8.8 0 0 1 0-1.4l9.3-6.4a.8.8 0 0 1 1.2.7z"/></svg></button><button class="rp-main" data-rp="main"></button><button class="sk" data-rp="next" aria-label="次へ"><svg viewBox="0 0 24 24"><rect x="16.9" y="5" width="2.6" height="14" rx="1"/><path d="M4.5 5.6v12.8a.8.8 0 0 0 1.2.7L15 12.7a.8.8 0 0 0 0-1.4L5.7 4.9a.8.8 0 0 0-1.2.7z"/></svg></button><button class="sm r" data-rp="ang" aria-label="見る向き"><svg viewBox="0 0 24 24" class="i"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span></span></button></div>
+<div class="rp-foot"></div>
+<div class="rp-toast" hidden></div>
+<div class="rp-shade" data-rp="shut" hidden></div>
+<div class="rp-sheet" hidden><div class="hd"><b>解説</b><button data-rp="shut">閉じる</button></div><div class="rp-shbody"></div></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -2495,7 +2591,7 @@ window.__bfig=(k,ms,i)=>{const sv=ANG;ANG=i;const r=fig(k,ms);ANG=sv;return r;};
 const svg=$('fig');
 const csvg=$('cfig');
 $('angw').onclick=e=>{const b=e.target.closest('[data-bang]');if(!b)return;ANG=+b.dataset.bang;store.set('bk.ang',ANG);$('angw').dataset.k='';};
-function loop(now){{const aw=$('angw');if(aw.dataset.k!==cur){aw.dataset.k=cur;aw.innerHTML=angBtns(cur);}}window.runLock&&runLock('back',!S.paused&&S.ph!=='idle'&&S.ph!=='done');if(!S.paused){svg.innerHTML=fig(cur,now-t0);csvg.innerHTML=cfig(cur,now-t0)}requestAnimationFrame(loop)}
+function loop(now){{const aw=$('angw');if(aw.dataset.k!==cur){aw.dataset.k=cur;aw.innerHTML=angBtns(cur);}}window.runLock&&runLock('back',S.ph!=='idle');if(!S.paused){svg.innerHTML=fig(cur,now-t0);csvg.innerHTML=cfig(cur,now-t0)}requestAnimationFrame(loop)}
 
 /* program */
 const per=it=>(EX[it.ex].per||3.5);
@@ -2543,7 +2639,7 @@ function segs(){
 
 /* audio */
 let ac=null;
-function beep(f,d){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function beep(f,d){if(!voice)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
 function say(t){return;/* 声は使わない(ユーザー指定) */if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=1.05;const v=speechSynthesis.getVoices().find(v=>/^ja/.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 let wl=null;async function lock(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.ph!=='idle'&&S.ph!=='done')lock()});
@@ -2555,7 +2651,7 @@ function idle(){
   if(rec&&rec.status==='doing'){rec.status='quit';saveRec()}rec=null;
   S={ph:'idle',i:0,end:0,left:0,paused:false,said:{}};log={};const it=items.find(x=>!x.wu);show(it.ex,'お手本');
   $('exn').textContent='準備ができたらスタート';$('si').textContent='最初はウォームアップ4種。画面は点いたままになります。';$('big').innerHTML='';
-  $('stp').hidden=true;$('go').hidden=false;$('go').textContent='スタート';['skip','add','pause','quit'].forEach(b=>$(b).hidden=true);$('pg').style.width='0';renderMenu();renderLog();
+  $('stp').hidden=true;$('go').hidden=false;$('go').textContent='スタート';['skip','add','pause','quit','close'].forEach(b=>$(b).hidden=true);$('pg').style.width='0';renderMenu();renderLog();
 }
 function enter(k){
   S.i=k;S.said={};S.paused=false;$('pause').textContent='一時停止';const st=steps[k],it=items[st.i],X=EX[it.ex];
@@ -2580,7 +2676,7 @@ function next(){
 function finish(){
   S.ph='done';S.end=0;$('pg').style.width='100%';if(rec){rec.status='done';saveRec()}const n=rec?setsDone(rec):0;rec=null;
   show('hang','おつかれさま');$('exn').textContent='今日の背中、完了';$('si').textContent=`${n}セットを記録しました。次の背中の日は1日あけて。`;$('big').innerHTML='';
-  $('stp').hidden=true;['skip','add','pause','quit'].forEach(b=>$(b).hidden=true);$('go').hidden=false;$('go').textContent='もう一度最初から';say('おつかれさまでした。今日の自室トレ、完了です。');
+  $('stp').hidden=true;['skip','add','pause','quit'].forEach(b=>$(b).hidden=true);$('close').hidden=false;$('go').hidden=false;$('go').textContent='もう一度最初から';say('おつかれさまでした。今日の自室トレ、完了です。');
   try{wl&&wl.release()}catch(e){}renderMenu();
 }
 setInterval(()=>{
@@ -2591,7 +2687,7 @@ setInterval(()=>{
 },200);
 
 /* events */
-$('go').onclick=()=>{beep(660,.08);lock();if(S.ph==='done'){idle()}S.ph='ready';S.end=0;let c=3;$('go').hidden=true;$('exn').textContent='準備';say('はじめます');
+$('go').onclick=()=>{beep(660,.08);lock();if(S.ph==='done'){idle()}S.ph='ready';S.rt=Date.now();S.end=0;let c=3;$('go').hidden=true;$('exn').textContent='準備';say('はじめます');
   const iv=setInterval(()=>{if(c>0){$('big').innerHTML=`<span class="mode rs">準備</span>${c}`;beep(880,.1);c--}else{clearInterval(iv);enter(0)}},800)};
 $('skip').onclick=()=>{S.end=0;next()};
 let qt=0;
@@ -2601,8 +2697,9 @@ $('quit').onclick=()=>{const b=$('quit');
   S.ph='done';S.end=0;S.paused=false;try{speechSynthesis.cancel()}catch(e){}
   const n=rec?setsDone(rec):0;if(rec){rec.status='quit';saveRec()}rec=null;
   show('hang','おつかれさま');$('exn').textContent='途中で終了しました';$('si').textContent=n?`ここまでの${n}セットを記録しました。`:'まだ終えたセットがないので、記録はありません。';$('big').innerHTML='';
-  $('stp').hidden=true;['skip','add','pause','quit'].forEach(x=>$(x).hidden=true);$('go').hidden=false;$('go').textContent='最初から';say(n?'ここまでを記録しました。おつかれさまでした。':'終了しました。');
+  $('stp').hidden=true;['skip','add','pause','quit'].forEach(x=>$(x).hidden=true);$('close').hidden=false;$('go').hidden=false;$('go').textContent='最初から';say(n?'ここまでを記録しました。おつかれさまでした。':'終了しました。');
   try{wl&&wl.release()}catch(e){}renderMenu()};
+$('close').onclick=()=>idle();
 $('add').onclick=()=>{if(S.ph==='rest')S.end+=15000};
 $('pause').onclick=()=>{if(S.ph==='idle'||S.ph==='done')return;if(!S.paused){S.paused=true;S.rem=S.end?S.end-Date.now():0;$('pause').textContent='再開';try{speechSynthesis.cancel()}catch(e){}}else{S.paused=false;if(S.rem)S.end=Date.now()+S.rem;$('pause').textContent='一時停止'}};
 $('vo').onclick=()=>{voice=!voice;store.set('bk.vo',voice);$('vo').textContent='音 '+(voice?'オン':'オフ')};
@@ -2611,8 +2708,36 @@ const bump=d=>{const v=Math.max(0,+$('rv').textContent+d);$('rv').textContent=v}
 $('minus').onclick=()=>bump(-1);$('plus').onclick=()=>bump(1);
 $('day').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=b.dataset.d;store.set('bk.day',day);segs();build();idle()};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.l;store.set('bk.lv',lv);segs();build();idle()};
-const jump=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;const k=steps.findIndex(s=>s.t==='w'&&s.i===i);if(k<0)return;lock();enter(k)};
+const jump=e=>{const li=e.target.closest('li');if(!li)return;const i=+li.dataset.i;const k=steps.findIndex(s=>s.t==='w'&&s.i===i);if(k<0)return;lock();if(S.ph==='done')idle();enter(k);window.runOpen&&runOpen('back')};
 $('menu').onclick=jump;$('menu').onkeydown=e=>{if(e.key==='Enter')jump(e)};
+
+/* ===== 共通の実施画面(Spotify風)へ渡す ===== */
+{const ms2=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};let fz=0;
+ const leftS=()=>Math.max(0,Math.ceil((S.paused?S.rem:S.end-Date.now())/1000));
+ window.RUNP=window.RUNP||{};
+ RUNP.back={
+  today:()=>'自室 '+$('tot').textContent,
+  label:()=>'▶ スタート',
+  start(){if(S.ph==='idle'||S.ph==='done'){if(S.ph==='done')idle();$('go').click();}window.runOpen('back');},
+  state(){const now=performance.now();if(!S.paused)fz=now-t0;const X=EX[cur];
+   const o={ctx:'自室 '+DAYS[day].nm+(S.ph==='idle'||S.ph==='done'||S.ph==='ready'?'':' ・ '+steps.slice(0,S.i+1).filter(x=>x.t==='w').length+' / '+steps.filter(x=>x.t==='w').length+' セット'),svg:fig(cur,fz),vb:'0 0 240 200',snd:voice,ang:NO3[cur]?null:(ANG===2&&X.v=='s'&&Math.abs((BK[cur]||[-1,0])[0])<=.5?'足側':ANGN[ANG]),
+    info:()=>{const C=CK[cur];return {html:`<h3>${X.nm}</h3><p class="rp-mus">効く場所 <b>${X.mus}</b></p><ul>${X.cue.map(c=>`<li>${c}</li>`).join('')}</ul>`+(C?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><p class="rp-ok">${C.ok}</p><p class="rp-ng">${C.ng}</p><p>${C.how}</p>`:''),fig:C?(ms=>({vb:'0 0 240 200',h:cfig(cur,ms)})):null};}};
+   if(S.ph==='done'||S.ph==='idle')return {...o,title:$('exn').textContent,sub:$('si').textContent,big:null,frac:1,l:'',r:'',main:'done',done:true};
+   if(S.ph==='ready'){const c=Math.max(1,3-Math.floor((Date.now()-S.rt)/800));return {...o,title:EX[items[0].ex].nm,sub:'まもなく始まる',big:{n:c,m:'ready'},frac:0,l:'',r:'',main:'pause'};}
+   const st=steps[S.i],it=items[st.i];
+   if(S.ph==='reps'){const el=fz/1000,tg=it.reps*per(it);return {...o,title:EX[it.ex].nm,sub:(it.wu?'ウォームアップ':st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:$('rv').textContent,u:'回',m:'rep'},frac:Math.min(1,el/tg),l:ms2(el),r:'目安 '+ms2(tg),main:'check',step:true};}
+   const left=leftS();
+   if(S.ph==='rest'){const nx=items[st.nx],ns=st.nx===st.i?st.s+1:1;return {...o,title:'次：'+EX[nx.ex].nm,sub:'休憩 ・ '+(nx.wu?'ウォームアップ':ns+' / '+nx.sets+' セット ・ '+(nx.secs?nx.secs+'秒':nx.reps+'回')),big:{n:left,u:'秒',m:'rest'},frac:1-left/st.secs,l:ms2(st.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause',extra:'＋15秒'};}
+   return {...o,title:EX[it.ex].nm,sub:(it.wu?'ウォームアップ':st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:left,u:'秒',m:'time'},frac:1-left/it.secs,l:ms2(it.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause'};},
+  act(a){const ph=S.ph;
+   if(a==='main'){if(ph==='done'||ph==='idle')return 'close';if(ph==='reps')$('skip').click();else if(ph!=='ready')$('pause').click();}
+   else if(a==='next'){if(ph==='reps'||ph==='work'||ph==='rest')$('skip').click();}
+   else if(a==='prev'){if(ph==='ready'||ph==='idle'||ph==='done')return;let k=S.i;if(steps[k].t==='r'||(performance.now()-t0)<3000){k--;while(k>0&&steps[k].t!=='w')k--;}enter(Math.max(0,k));}
+   else if(a==='snd')$('vo').click();else if(a==='extra')$('add').click();
+   else if(a==='plus')bump(1);else if(a==='minus')bump(-1);
+   else if(a==='ang'){ANG=(ANG+1)%3;store.set('bk.ang',ANG);$('angw').dataset.k='';}
+   else if(a==='close'){if(ph!=='done'&&ph!=='idle'){const q=$('quit');q.click();q.click();}idle();}}
+ };}
 segs();build();idle();requestAnimationFrame(loop);
 }
 
@@ -2926,7 +3051,7 @@ $("bskip").onclick=()=>{if(B.i<0||B.i>=BED.length)return;B.end=Date.now();if(!B.
 const sb=()=>{$("bsnd").textContent="音："+(snd?"オン":"オフ");};sb();
 $("bquit").onclick=()=>{B.run=false;clearInterval(B.tm);B.i=-1;cur=0;$("bgo").textContent="スタート";$("bstep").textContent="全3種・10分";$("bnow").textContent=BED[0].n;$("bmode").textContent="10秒キープ → 5秒休み";$("bmode").className="mode";$("bclock").textContent="10:00";$("brep").textContent="";$("bcue").textContent="";$("bside").textContent="";$("bbar").style.width="0";renderList();};
 $("bsnd").onclick=()=>{snd=!snd;store.set("pos.snd",snd);sb();};
-$("bedlist").addEventListener("click",ev=>{const li=ev.target.closest("li[data-i]");if(!li||B.run)return;cur=+li.dataset.i;$("bnow").textContent=BED[cur].n;$("bfig").scrollIntoView({behavior:"smooth",block:"center"});});
+$("bedlist").addEventListener("click",ev=>{const li=ev.target.closest("li[data-i]");if(!li||B.run)return;const i=+li.dataset.i;B.run=true;$("bgo").textContent="一時停止";go(i);clearInterval(B.tm);B.tm=setInterval(tick,200);window.runOpen&&runOpen("pos");});
 
 /* ===== 日中のくせ：共通の人体図(figure.js)で ○ と ✕ を交互に ===== */
 const DL2=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u];
@@ -2978,6 +3103,25 @@ function drawD(i,ms){const D=DAY[i],T=5600,t=ms%T,k=t<2400?0:t<2800?(t-2400)/400
 $("dlist").innerHTML=DAY.map((D,i)=>`<div class="dcard"><svg viewBox="0 0 240 200" data-d="${i}" aria-hidden="true">${drawD(i,1000)}</svg><div class="tx"><span class="when">${D.when}</span><h3>${D.t}</h3><p class="ok">${D.ok}</p><p class="ng">${D.ng}</p><p class="mus"><b class="mh">力を入れる</b>${D.in}</p><p class="off"><b class="mh">抜く</b>${D.off}</p><p class="feel">${D.feel}</p></div></div>`).join("");
 const RM=matchMedia("(prefers-reduced-motion: reduce)");const t0=performance.now();
 (function loop(now){const act=B.i>=0&&B.i<BED.length;window.runLock&&runLock('pos',act);$("bquit").hidden=!act;const vis=$("bfig").getClientRects().length>0;if(vis){const t=RM.matches?1500:now-t0;$("bfig").innerHTML=pfig(drawB(BED[cur],B.i===cur&&B.i>=0&&B.i<BED.length?runT(BED[cur],B.run?BED[cur].sec*1000-(B.end-Date.now()):BED[cur].sec*1000-B.rem):t));$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawB(BED[+sv.dataset.f],t);});document.querySelectorAll("svg[data-d]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawD(+sv.dataset.d,t);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=scapCheck(t);});}requestAnimationFrame(loop);})(performance.now());
+
+/* ===== 共通の実施画面(Spotify風)へ渡す ===== */
+{window.RUNP=window.RUNP||{};const t1=performance.now();
+ RUNP.pos={
+  today:()=>"朝ベッド ・ 全"+BED.length+"種 ・ "+Math.round(TOT/60)+"分 ・ 10秒キープ→5秒休み",
+  label:()=>"▶ スタート",
+  start(){if(!B.run&&(B.i<0||B.i>=BED.length)){if(B.i>=BED.length)$("bquit").click();$("bgo").click();}window.runOpen("pos");},
+  state(){const n=BED.length;
+   if(B.i>=n){const b=BED[n-1];return {ctx:"朝ベッド ・ おわり",svg:pfig(drawB(b,1500)),vb:"0 0 240 200",title:"おわり",sub:"起き上がったら、耳と肩を遠ざけて一日を始める。",big:null,frac:1,l:mmss(TOT),r:"",main:"done",done:true,snd};}
+   const i=Math.max(0,B.i),b=BED[i],left=Math.max(0,(B.run?B.end-Date.now():B.rem)/1000),el=Math.max(0,b.sec-left),w=el%15,keep=w<10,sl=Math.max(1,Math.ceil((keep?10:15)-w)),reps=Math.ceil(b.sec/15),rep=Math.min(reps,Math.floor(el/15)+1);
+   return {ctx:"朝ベッド ・ "+(i+1)+" / "+n,svg:pfig(drawB(b,runT(b,el*1000))),vb:"0 0 240 200",title:b.n,sub:b.pose+" ・ "+rep+" / "+reps+"回目"+(B.half&&b.half?" ・ → "+b.half:""),big:{n:sl,u:"秒",m:keep?"keep":"off"},frac:el/b.sec,l:mmss(el),r:"-"+mmss(left),main:B.run?"pause":"play",snd,
+    info:()=>({html:`<h3>${b.n}</h3><p class="rp-mus">効く場所 <b>${b.hit||""}</b></p><ul>${b.how.map(h=>`<li>${h}</li>`).join("")}</ul>`+(b.chk?`<h4>肩甲骨が下がっているかの見分け方</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><ul>${b.chk.map(c=>`<li>${c}</li>`).join("")}</ul>`:""),fig:b.chk?(ms=>({vb:"0 0 240 200",h:scapCheck(ms)})):null})};},
+  act(a){const n=BED.length;
+   if(a==="main"){if(B.i>=n)return "close";$("bgo").click();}
+   else if(a==="next"){if(B.i>=0&&B.i<n)$("bskip").click();}
+   else if(a==="prev"){if(B.i<0||B.i>=n)return;const b=BED[B.i],left=(B.run?B.end-Date.now():B.rem)/1000,k=(b.sec-left<3&&B.i>0)?B.i-1:B.i;go(k);if(!B.run)B.rem=BED[k].sec*1000;}
+   else if(a==="snd")$("bsnd").click();
+   else if(a==="close")$("bquit").click();}
+ };}
 renderList();$("bfig").innerHTML=pfig(drawB(BED[0],2400));
 
 /* 週の回し方・器具・根拠 */
@@ -3345,7 +3489,7 @@ function item(e){
 function render(){
   document.querySelectorAll("#prog-gym .day").forEach(t=>t.setAttribute("aria-selected",t.dataset.day===cur?"true":"false"));
   const list=EX.filter(e=>e.d===cur),sets=list.reduce((a,e)=>a+e.sets,0);
-  $("day").innerHTML=`<div class="dayhead"><h3 class="disp">${cur==="T"?"今日：下半身・限界突破":cur+"　"+DAYS[cur].t}</h3><p>${list.length-1}種目・${sets}セット・${DAYS[cur].min}分</p></div><button class="golive" type="button" data-golive="${cur}">▶ この日をライブで始める</button>`+(cur==="T"?`<p class="next">脚を出し切る日。明日（金）は休んで、次は月曜のAから始める。終わったら30分以内に食べる。</p>`:"")+`<ol class="ses">${list.map(item).join("")}</ol>`;
+  $("day").innerHTML=`<div class="dayhead"><h3 class="disp">${cur==="T"?"今日：下半身・限界突破":cur+"　"+DAYS[cur].t}</h3><p>${list.length-1}種目・${sets}セット・${DAYS[cur].min}分</p></div><button class="golive" type="button" data-golive="${cur}">▶ この日で始める</button>`+(cur==="T"?`<p class="next">脚を出し切る日。明日（金）は休んで、次は月曜のAから始める。終わったら30分以内に食べる。</p>`:"")+`<ol class="ses">${list.map(item).join("")}</ol>`;
 }
 function pick(d){cur=d;if(d!=="T")store.set("gym-day",d);render();}
 
@@ -3475,7 +3619,7 @@ document.addEventListener("click",ev=>{if(!ev.target.closest||!ev.target.closest
   {const ab=ev.target.closest(".angs [data-ang]");if(ab){setAng(+ab.dataset.ang);return;}}
   const tb=ev.target.closest("[data-view]");if(tb){view(tb.dataset.view);window.scrollTo(0,Math.max(0,$("main").getBoundingClientRect().top+scrollY-58));return;}
   const dot=ev.target.closest("[data-dot]");if(dot){const k=dot.dataset.dot;if(D.on[k])delete D.on[k];else D.on[k]=1;store.set("gym-dots",D);dot.setAttribute("aria-pressed",D.on[k]?"true":"false");const[ei,si]=k.split("-").map(Number);gmark(EX[ei],si,!!D.on[k]);return;}
-  const gl=ev.target.closest("[data-golive]");if(gl){if(S.day!==gl.dataset.golive||S.i>=PH.length)setDay(gl.dataset.golive);view("live");return;}
+  const gl=ev.target.closest("[data-golive]");if(gl){RUNP.gym.go(gl.dataset.golive);return;}
   const ld=ev.target.closest("[data-lday]");if(ld){setDay(ld.dataset.lday);return;}
   const chip=ev.target.closest("[data-ex]");if(chip){const e=EX[+chip.dataset.ex];pick(e.d);view("today");requestAnimationFrame(()=>{const el=$("ex-"+e.id);el.scrollIntoView({block:"center"});el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");});return;}
   const day=ev.target.closest("[data-day]");if(day){pick(day.dataset.day);if(day.dataset.jump){view("today");window.scrollTo(0,0);}return;}
@@ -3494,6 +3638,43 @@ $("lquit").addEventListener("click",ev=>{const b=ev.currentTarget;
   b.classList.remove("sure");b.textContent="途中でやめる";S.run=false;wake(false);try{speechSynthesis.cancel()}catch(_){}
   const r=GR[recId(S.day)];const n=r?gsets(r):0;if(r&&n){r.status="quit";gsave(r);}S.quit=n;S.i=PH.length;S.el=0;S.ext=0;lsave();say(n?"ここまでを記録した。おつかれ":"終了した");ldraw();});
 
+
+/* ================= 共通の実施画面(Spotify風)へ渡す ================= */
+{let ph3=0,lt3=performance.now()/1000,ef=0;
+ const wd=()=>({1:"A",3:"B",5:"C"})[new Date().getDay()]||cur;
+ const resumable=d=>S.day===d&&S.total>0&&S.i<PH.length&&S.quit==null;
+ const leftOf=p=>p.d+S.ext-S.el;
+ window.RUNP=window.RUNP||{};
+ RUNP.gym={
+  today(){const d=wd();return (d==="T"?"今日：下半身・限界突破":"ジム "+d+"の日 ・ "+DAYS[d].t+" ・ 約"+DAYS[d].min+"分")+(resumable(d)?" ・ 途中から再開":"");},
+  label(){return resumable(wd())?"▶ 続きから":"▶ スタート";},
+  go(d){if(!resumable(d))setDay(d);if(!S.run)$("lplay").click();window.runOpen("gym");},
+  start(){this.go(wd());},
+  state(){const done=S.i>=PH.length,p=PH[Math.min(S.i,PH.length-1)],e=p.e;
+   const t=performance.now()/1000,fdt=Math.min(.1,t-lt3);lt3=t;
+   const pi=Math.floor(S.el/6)%3,ring=p.t==="warm"?RING.warm[p.step<=1?0:p.step<=3?1:2]:RING[e.k][pi];
+   if(S.run||done)ph3=(ph3+fdt*(p.t==="work"?1:.5)/(PER[e.k]||2.6))%1;
+   const f=figSVG(e.k,RM.matches?.5:ph3,ring,true,angOf(e.k,ANG));
+   const o={ctx:(S.day==="T"?"下半身":"ジム "+S.day+"の日")+" ・ 経過 "+fmt(S.total),svg:f.h,vb:f.vb,ang:NO3[e.k]?null:ANGN[ANG]};
+   if(done){const q=S.quit;return {...o,title:q!=null?"おつかれ。":"出し切った。",sub:q!=null?(q?"途中で終了。ここまでの"+q+"セットを記録した。":"途中で終了。終えたセットはなかった。"):"30分以内に食べる。次のジムは1日空けてから。",big:null,frac:1,l:fmt(S.total),r:"",main:"done",done:true,snd:S.snd};}
+   const left=leftOf(p),lt=(p.t==="work"&&p.last&&e.max)?e.lim:(p.t==="rest"&&p.nextLast&&e.max)?"次のセット："+e.lim:(e.k==="sq"&&p.t==="move")?"セーフティバーは必ずセット":"";
+   let sub,big,main=S.run?"pause":"play";
+   if(p.t==="warm"){sub=p.txt+"（準備 "+p.step+"/5）";big={n:fmt(left),m:"time"};}
+   else if(p.t==="move"){sub="準備："+p.txt;big={n:fmt(left),m:"ready"};}
+   else if(p.t==="rest"){sub="休憩 ・ 次は "+(p.pairRest?nm(p.e):nm(e))+" "+p.set+"/"+p.sets+"セット";big={n:fmt(left),m:"rest"};}
+   else{const rp=p.wu?((/×(\d+)回/.exec(p.wu)||[])[1]||""):short(e.reps);sub=p.wu?"ウォームアップ："+p.wu:"セット "+p.set+" / "+p.sets+(p.pair?" ・ 交互":"");big={n:rp,u:"回",m:"rep"};if(S.run)main="check";}
+   if(lt)sub+=" ・ "+lt;
+   const nx=p.t==="rest"&&p.pairRest?p.e:e;
+   return {...o,title:p.t==="rest"?"次："+nm(nx):e.n,sub,big,frac:Math.min(1,S.el/(p.d+S.ext)),l:fmt(S.el),r:p.t==="work"?"目安 "+fmt(p.d+S.ext):"-"+fmt(left),main,snd:S.snd,extra:p.t==="rest"?"＋15秒":null,
+    info:()=>{const k=nx.k;return {html:`<h3>${esc(nx.n)}</h3><ol class="rp-pts">${(P[k]||[]).map(x=>`<li>${x}</li>`).join("")}</ol>`+(nx.max&&nx.lim?`<p class="rp-lim">${esc(nx.lim)}</p>`:"")+(GB[k]?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg>`:""),
+     fig:GB[k]?(ms=>{const tt=ms/1000,cy=tt%6,ca=cy<2.4?0:cy<2.9?(cy-2.4)/.5:cy<5.5?1:1-(cy-5.5)/.5;const r=cmpSVG(k,(tt/(PER[k]||2.6))%1,ca);return r?{vb:r.vb,h:r.h}:null;}):null};}};},
+  act(a){const done=S.i>=PH.length,p=PH[Math.min(S.i,PH.length-1)];
+   if(a==="main"){if(done)return "close";if(p.t==="work"&&S.run)$("lnext").click();else $("lplay").click();}
+   else if(a==="next"){if(!done)$("lnext").click();}else if(a==="prev")$("lprev").click();
+   else if(a==="snd")$("lsnd").click();else if(a==="extra")$("lplus").click();
+   else if(a==="ang")setAng((ANG+1)%3);
+   else if(a==="close"){if(!done){const b=$("lquit");b.click();b.click();}}}
+ };}
 render();lbar();view("today");glog();requestAnimationFrame(tick);
 }
 
@@ -3502,10 +3683,54 @@ render();lbar();view("today");glog();requestAnimationFrame(tick);
 {
 /* 実施中の画面固定: 各ページが毎フレーム runLock(名前, 実施中か) を呼ぶ */
 {let cur=null,y=0;const H=document.documentElement;
- const stop=e=>{if(cur)e.preventDefault()};document.addEventListener("touchmove",stop,{passive:false});
- window.runLock=(k,on)=>{const want=on?k:(cur===k?null:cur);if(want===cur)return;
+ const stop=e=>{if(cur&&!(e.target.closest&&e.target.closest(".rp-sheet")))e.preventDefault()};document.addEventListener("touchmove",stop,{passive:false});
+ window.runLock=()=>{};window.__lock=(k,on)=>{const want=on?k:(cur===k?null:cur);if(want===cur)return;
   if(cur){H.classList.remove("lock","lock-"+cur);document.body.style.top="";window.scrollTo(0,y);}
   cur=want;if(cur){y=window.scrollY;document.body.style.top=(-y)+"px";H.classList.add("lock","lock-"+cur);}};}
+
+
+/* ===== 実施中の画面(3つ共通・Spotify風)。各ページは RUNP[名前] に state() と act() を渡す ===== */
+{const R=document.getElementById("runp"),q=s=>R.querySelector(s);let K=null,sig="",closeT=0,toastT=0,shOpen=false,shFig=null,t0=performance.now();
+ const IC={play:'<svg viewBox="0 0 24 24" style="fill:currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" style="fill:currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1"/></svg>',
+  check:'<svg viewBox="0 0 24 24" class="i" style="stroke-width:3.2"><path d="M4.5 12.5l5 5L19.5 7"/></svg>',
+  snd1:'<svg viewBox="0 0 24 24" class="i"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',
+  snd0:'<svg viewBox="0 0 24 24" class="i"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>',
+  ang:'<svg viewBox="0 0 24 24" class="i"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>'};
+ const M={rep:"回数で数える",time:"時間で数える",keep:"キープ",rest:"休憩",off:"休む",ready:"準備"};
+ const lock=on=>window.__lock&&__lock("run",on);
+ function toast(t){const e=q(".rp-toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},2600);}
+ function sheet(on){shOpen=on;q(".rp-shade").hidden=!on;q(".rp-sheet").hidden=!on;shFig=null;
+  if(on&&K){const s=RUNP[K].state(),inf=s.info&&s.info();q(".rp-shbody").innerHTML=inf?inf.html:"<p>この画面の説明はありません。</p>";shFig=inf&&inf.fig;q(".rp-sheet").scrollTop=0;}}
+ window.runOpen=k=>{K=k;sig="";closeT=0;R.hidden=false;sheet(false);q(".rp-toast").hidden=true;lock(true);};
+ function close(){if(!K)return;const k=K;K=null;R.hidden=true;sheet(false);lock(false);try{RUNP[k].act("close")}catch(e){}if(window.__kaiTop)__kaiTop();}
+ function act(a){if(!K)return;const A=RUNP[K];
+  if(a==="info"){sheet(!shOpen);return;}if(a==="shut"){sheet(false);return;}
+  if(a==="close"){const s=A.state();if(s.done||Date.now()-closeT<3000){close();}else{closeT=Date.now();toast("もう一度押すと終了（ここまでは記録）");}return;}
+  const r=A.act(a);if(r==="close")close();sig="";}
+ R.addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(b)act(b.dataset.rp);});
+ addEventListener("keydown",e=>{if(!K)return;if(e.key===" "){e.preventDefault();act("main");}else if(e.key==="Escape"){shOpen?sheet(false):act("close");}});
+ function frame(){if(K&&RUNP[K]){let s;try{s=RUNP[K].state()}catch(err){console.error(err);}
+  if(s){q(".rp-ctx").textContent=s.ctx||"";const sv=q(".rp-art svg");if(sv.getAttribute("viewBox")!==s.vb)sv.setAttribute("viewBox",s.vb);sv.innerHTML=s.svg;
+   q(".rp-title").textContent=s.title||"";q(".rp-sub").textContent=s.sub||"";
+   const bg=q(".rp-big");bg.innerHTML=s.big?`<span class="rp-m ${s.big.m}">${M[s.big.m]||""}</span><b>${s.big.n}${s.big.u?`<small>${s.big.u}</small>`:""}</b>`:"";
+   q(".rp-fill").style.width=(Math.max(0,Math.min(1,s.frac||0))*100)+"%";q(".rp-l").textContent=s.l||"";q(".rp-r").textContent=s.r||"";
+   const g=[s.main,s.snd,s.ang,!!s.step,s.extra,!!s.done].join("|");
+   if(g!==sig){sig=g;const mb=q(".rp-main");mb.className="rp-main"+(s.main==="check"||s.main==="done"?" check":"");mb.innerHTML=IC[s.main==="done"?"check":s.main]||IC.play;
+    mb.setAttribute("aria-label",{pause:"一時停止",play:"再開",check:"できた・次へ",done:"終わって閉じる"}[s.main]||"");
+    q("[data-rp=snd]").innerHTML=(s.snd?IC.snd1:IC.snd0)+"<span>音"+(s.snd?"オン":"オフ")+"</span>";
+    const ab=q("[data-rp=ang]");ab.style.visibility=s.ang?"visible":"hidden";
+    q("[data-rp=prev]").style.visibility=q("[data-rp=next]").style.visibility=s.done?"hidden":"visible";
+    q(".rp-foot").innerHTML=s.step?'<button class="pm" data-rp="minus" aria-label="1回減らす">−</button><span class="lb">できた回数に合わせる</span><button class="pm" data-rp="plus" aria-label="1回増やす">＋</button>':s.extra?`<button class="ex" data-rp="extra">${s.extra}</button>`:"";}
+   if(s.ang){const al=q("[data-rp=ang] span");if(al.textContent!==s.ang)al.textContent=s.ang;}
+   if(shOpen&&shFig){const a=q(".rp-shbody svg.rp-anim");if(a){const f=shFig(performance.now()-t0);if(f){a.setAttribute("viewBox",f.vb);a.innerHTML=f.h;}}}}}
+  requestAnimationFrame(frame);}
+ requestAnimationFrame(frame);
+ /* 一番上のスタート */
+ const kt=()=>{document.querySelectorAll("[data-start]").forEach(b=>{const A=window.RUNP&&RUNP[b.dataset.start];if(!A)return;const l=A.label?A.label():"▶ スタート";if(b.textContent!==l)b.textContent=l;const t=document.getElementById("tl-"+b.dataset.start);if(t){const x=A.today();if(t.textContent!==x)t.textContent=x;}});};
+ window.__kaiTop=kt;setInterval(kt,1500);setTimeout(kt,50);
+ document.addEventListener("click",e=>{const b=e.target.closest("[data-start]");if(!b)return;const A=window.RUNP&&RUNP[b.dataset.start];if(A)A.start();});
+}
 
 const TABS=["home","body","shoot","train"],OLD={howto:"shoot",guide:"shoot",back:"train",gym:"train",pos:"train",daily:"train"};
 const sw=[...document.querySelectorAll(".progsw button")];
@@ -3521,7 +3746,7 @@ function show(){let k=(location.hash||"#home").slice(1);
  if(!TABS.includes(k))k="home";
  TABS.forEach(t=>{document.getElementById("pg-"+t).hidden=t!==k;const a=document.querySelector(`.appbar a[href="#${t}"]`);if(!a)return;if(t===k)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  try{window.speechSynthesis&&k==="body"&&speechSynthesis.cancel()}catch(e){}
- window.scrollTo(0,0);if(dly){const d=document.querySelector("#prog-pos .dz");if(d)setTimeout(()=>d.scrollIntoView({block:"start"}),50);}}
+ window.scrollTo(0,0);if(dly){const d=document.querySelector("#prog-pos .dz");if(d){const kd=d.closest("details");if(kd)kd.open=true;setTimeout(()=>d.scrollIntoView({block:"start"}),50);}}}
 {const d=new Date().getDay(),T=d===6?"back":[1,3,5].includes(d)?"gym":"pos";document.querySelectorAll(".pick a").forEach(a=>a.classList.toggle("today",a.dataset.p===T));}
 addEventListener("hashchange",show);show();
 }
