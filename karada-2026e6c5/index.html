@@ -724,7 +724,26 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
 .rp-main{width:76px;height:76px;border-radius:50%;background:#fff!important;color:#06222e!important;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .rp-main svg{width:34px;height:34px}
 .rp-main.check{background:#ff7a1a!important;color:#fff!important}
-.rp-foot{min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.rp-foot{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.rp-foot .mid{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}
+.rp-foot .pf{width:52px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px!important;font-weight:700;opacity:.9}
+.rp-foot .pf svg.i{width:22px;height:22px}
+.rp-foot .pf[aria-pressed=true]{opacity:1;color:#1ed760}
+.rp-foot .pf[data-rp=hate][aria-pressed=true]{color:#ff8a8a}
+/* 解説の中：準備の候補と好き/嫌い */
+.bwbox{margin:18px 0}
+.bwh{font:700 18px "Zen Kaku Gothic New",sans-serif;margin:0 0 4px}
+.bwn{font-size:13px;color:var(--mute);margin:0 0 8px}
+.bwl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bwl li{display:flex;align-items:center;gap:6px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.bwl li.hate{opacity:.5}
+.bwl .bwt{flex:1;min-width:0}
+.bwl .bwt b{font-size:15px}
+.bwl .bwt i{white-space:nowrap;display:inline-block;font-style:normal;font-size:11px;font-weight:800;margin-left:6px;padding:2px 7px;border-radius:99px;background:var(--prim);color:#fff;vertical-align:2px}
+.bwl .bwt small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.bwl button{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:20px;cursor:pointer}
+.bwl button[data-bwv="1"][aria-pressed=true]{background:#1ed760;border-color:#1ed760;color:#06222e}
+.bwl button[data-bwv="-1"][aria-pressed=true]{background:#d7262e;border-color:#d7262e;color:#fff}
 .rp-foot .pm{width:46px;height:40px;border-radius:99px;background:rgba(255,255,255,.14)!important;font-size:22px!important;font-weight:700}
 .rp-foot .lb{font-size:13px;opacity:.75}
 .rp-foot .ex{padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.14)!important;font-size:14px!important;font-weight:700}
@@ -951,6 +970,7 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
     <div class="pad">
       <div class="days" role="tablist" id="j-days"></div>
       <div id="j-day"></div>
+      <div class="bwbox" id="j-bwl"></div>
       <button class="small" id="j-reset" type="button">今日のセットのチェックを消す</button>
       <p class="note">セットを終えたら番号を押す(ライブではセットが終わるたび自動で付く)。チェックと重さが下の記録に残る。</p>
       <section class="glog"><h3 class="disp">記録</h3><p class="note" id="j-glogNote"></p><ol class="glogs" id="j-glogs"></ol></section>
@@ -1060,6 +1080,7 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
     <p class="tot" id="b-tot"></p>
     <ol class="menu" id="b-menu"></ol>
     <p class="note">項目をタップすると、そこから始められます。1セット終えるごとに回数が記録されます。</p>
+    <div class="bwbox" id="b-bwl"></div>
   </div>
 </div></div>
 
@@ -1711,6 +1732,35 @@ function prop3(a,list,ext){const A=a*Math.PI/180,ca=Math.cos(A),sa=Math.sin(A);c
 function mid3(a,b,c){return[(a[0]+b[0]+c[0])/3,(a[1]+b[1]+c[1])/3];}
 function pts2(a){return a.map(P).join("L");}
 window.BF={draw,view3,prop3,SK,OL,SC};
+})();
+
+</script>
+<script>
+/* 準備(背中を温める)の候補から、毎回ランダムに選ぶ。種目ごとに 好き / 嫌い を付けられ、好きは出やすく、嫌いは出ない。
+   好み = localStorage "bw.pref" と db の prefs/warmup({v:{id:{v:1|-1,n:名前}},updated})。Claude はそこを読む。 */
+window.BW=(()=>{
+ const LK="bw.pref";let P={v:{},updated:""};try{P=JSON.parse(localStorage.getItem(LK))||P}catch(e){}
+ let db=null;const subs=[];const fire=()=>subs.forEach(f=>{try{f()}catch(e){}});
+ const save=()=>{P.updated=new Date().toISOString();try{localStorage.setItem(LK,JSON.stringify(P))}catch(e){}
+  if(db)db.collection("prefs").doc("warmup").set(JSON.parse(JSON.stringify(P))).catch(()=>{});fire();};
+ window.claude?.use?.("db").then(d=>{if(!d)return;db=d;d.collection("prefs").doc("warmup").get().then(s=>{const r=s&&s.exists&&s.data&&s.data();
+  if(r&&r.v&&String(r.updated||"")>String(P.updated||"")){P=r;try{localStorage.setItem(LK,JSON.stringify(P))}catch(e){}fire();}}).catch(()=>{});}).catch(()=>{});
+ const get=id=>(P.v[id]&&P.v[id].v)||0;
+ function set(id,v,n){if(get(id)===v)v=0;if(v)P.v[id]={v,n};else delete P.v[id];save();return v;}
+ /* 日付ごとに同じ並びになる乱数 */
+ function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296;};}
+ /* 好き=4、ふつう=1、嫌い=0 の重みで n 個(好きがあれば必ず1つは入れる)。候補の並び順で返す */
+ function pick(pool,n,seed){const r=rng(seed),idx=pool.map((x,i)=>i).filter(i=>get(pool[i].id)>=0),out=[];
+  const liked=idx.filter(i=>get(pool[i].id)>0);if(liked.length&&n>0)out.push(liked[Math.floor(r()*liked.length)]);
+  while(out.length<n){const c=idx.filter(i=>!out.includes(i));if(!c.length)break;const w=c.map(i=>get(pool[i].id)>0?4:1),t=w.reduce((a,b)=>a+b,0);let x=r()*t,j=0;while(x>w[j]){x-=w[j];j++;}out.push(c[Math.min(j,c.length-1)]);}
+  return out.sort((a,b)=>a-b).map(i=>pool[i]);}
+ const today=()=>new Date().toLocaleDateString("sv-SE");
+ /* 解説の中の一覧(候補・今日の分・好き/嫌い) */
+ function list(el,pool,todayIds){el.innerHTML=`<h3 class="bwh">準備で背中を温める種目</h3><p class="bwn">毎回この中からランダムに選ぶ。♡ 好きは出やすく、⊖ 嫌いは出なくなる。</p><ul class="bwl">${pool.map(x=>{const v=get(x.id);
+   return `<li class="${v>0?"like":v<0?"hate":""}"><span class="bwt"><b>${x.n}</b>${todayIds.includes(x.id)?'<i>今日</i>':""}<small>${x.dose} ・ ${x.mus}</small></span><button type="button" data-bwv="-1" data-bw="${x.id}" aria-pressed="${v<0}" aria-label="嫌い">⊖</button><button type="button" data-bwv="1" data-bw="${x.id}" aria-pressed="${v>0}" aria-label="好き">${v>0?"♥":"♡"}</button></li>`}).join("")}</ul>`;
+  el.onclick=e=>{const b=e.target.closest("[data-bw]");if(!b)return;const x=pool.find(q=>q.id===b.dataset.bw);set(x.id,+b.dataset.bwv,x.n);list(el,pool,todayIds);};}
+ return{get,set,pick,list,today,on:f=>subs.push(f)};
 })();
 
 </script>
@@ -2500,7 +2550,19 @@ function cfig(key,ms){const X=EX[key],C=CK[key];if(!C)return fig(key,1200);
   h+=tl(8,192,bad?'首の付け根が盛り上がる・首が短い':'耳と肩が遠い・首が長い',col);}
  h+=`<rect x="6" y="6" rx="10" height="22" width="${bad?Math.max(70,C.lab.length*12.5+28):74}" fill="${col}"/><text x="14" y="22" font-size="12.5" font-weight="800" fill="#fff">${bad?'✕ '+C.lab:'○ 正しい'}</text>`;
  return h}
-const W=[{ex:'wslide',reps:10,rest:10},{ex:'arm',secs:30,rest:5},{ex:'scappu',reps:10,rest:15},{ex:'hang',secs:20,rest:30}];
+/* 準備で背中を温める候補。毎回この中から4つをランダムに(好きは出やすく、嫌いは出ない。warm.js) */
+const BWP=[
+ {id:'b-wslide',ex:'wslide',reps:10,rest:15,dose:'10回'},
+ {id:'b-scappu',ex:'scappu',reps:10,rest:15,dose:'10回'},
+ {id:'b-pupp',ex:'pupp',reps:8,rest:15,dose:'8回'},
+ {id:'b-cobra',ex:'cobra',secs:20,rest:15,dose:'20秒'},
+ {id:'b-ptw',ex:'ptw',reps:8,rest:15,dose:'8回'},
+ {id:'b-row',ex:'row',reps:8,rest:20,dose:'8回（体を立て気味に）'},
+ {id:'b-scap',ex:'scap',reps:8,rest:20,dose:'8回'},
+ {id:'b-assist',ex:'assist',reps:5,rest:20,dose:'5回（軽く）'},
+ {id:'b-hang',ex:'hang',secs:20,rest:30,dose:'20秒'}];
+BWP.forEach(x=>{x.n=EX[x.ex].nm;x.mus=EX[x.ex].mus;});
+let W=[];
 const L=(a,b,c)=>[a,b,c];
 const DAYS={
   A:{nm:'A 縦に引く＋姿勢',items:[
@@ -2596,6 +2658,7 @@ function loop(now){{const aw=$('angw');if(aw.dataset.k!==cur){aw.dataset.k=cur;a
 /* program */
 const per=it=>(EX[it.ex].per||3.5);
 function build(){
+  W=BW.pick(BWP,4,BW.today()+day).map(({id,ex,reps,secs,rest})=>({id,ex,reps,secs,rest}));
   items=[...W.map(w=>({...w,sets:1,wu:true})),...DAYS[day].items.map(x=>x[lv]).filter(Boolean)];
   steps=[];items.forEach((it,i)=>{for(let s=1;s<=it.sets;s++){steps.push({t:'w',i,s});const last=i==items.length-1&&s==it.sets;if(!last)steps.push({t:'r',i,s,secs:it.rest,nx:s<it.sets?i:i+1})}});
   const sec=items.reduce((a,it)=>a+it.sets*((it.secs||it.reps*per(it))+it.rest),0);
@@ -2724,21 +2787,24 @@ $('menu').onclick=jump;$('menu').onkeydown=e=>{if(e.key==='Enter')jump(e)};
     info:()=>{const C=CK[cur];return {html:`<h3>${X.nm}</h3><p class="rp-mus">効く場所 <b>${X.mus}</b></p><ul>${X.cue.map(c=>`<li>${c}</li>`).join('')}</ul>`+(C?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><p class="rp-ok">${C.ok}</p><p class="rp-ng">${C.ng}</p><p>${C.how}</p>`:''),fig:C?(ms=>({vb:'0 0 240 200',h:cfig(cur,ms)})):null};}};
    if(S.ph==='done'||S.ph==='idle')return {...o,title:$('exn').textContent,sub:$('si').textContent,big:null,frac:1,l:'',r:'',main:'done',done:true};
    if(S.ph==='ready'){const c=Math.max(1,3-Math.floor((Date.now()-S.rt)/800));return {...o,title:EX[items[0].ex].nm,sub:'まもなく始まる',big:{n:c,m:'ready'},frac:0,l:'',r:'',main:'pause'};}
-   const st=steps[S.i],it=items[st.i];
-   if(S.ph==='reps'){const el=fz/1000,tg=it.reps*per(it);return {...o,title:EX[it.ex].nm,sub:(it.wu?'ウォームアップ':st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:$('rv').textContent,u:'回',m:'rep'},frac:Math.min(1,el/tg),l:ms2(el),r:'目安 '+ms2(tg),main:'check',step:true};}
+   const st=steps[S.i],it=items[st.i];o.pref=it.wu&&it.id&&st.t==='w'?{id:it.id,n:EX[it.ex].nm,v:BW.get(it.id)}:null;
+   if(S.ph==='reps'){const el=fz/1000,tg=it.reps*per(it);return {...o,title:EX[it.ex].nm,sub:(it.wu?'準備で背中を温める ・ 効く：'+X.mus:st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:$('rv').textContent,u:'回',m:'rep'},frac:Math.min(1,el/tg),l:ms2(el),r:'目安 '+ms2(tg),main:'check',step:true};}
    const left=leftS();
    if(S.ph==='rest'){const nx=items[st.nx],ns=st.nx===st.i?st.s+1:1;return {...o,title:'次：'+EX[nx.ex].nm,sub:'休憩 ・ '+(nx.wu?'ウォームアップ':ns+' / '+nx.sets+' セット ・ '+(nx.secs?nx.secs+'秒':nx.reps+'回')),big:{n:left,u:'秒',m:'rest'},frac:1-left/st.secs,l:ms2(st.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause',extra:'＋15秒'};}
-   return {...o,title:EX[it.ex].nm,sub:(it.wu?'ウォームアップ':st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:left,u:'秒',m:'time'},frac:1-left/it.secs,l:ms2(it.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause'};},
+   return {...o,title:EX[it.ex].nm,sub:(it.wu?'準備で背中を温める ・ 効く：'+X.mus:st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:left,u:'秒',m:'time'},frac:1-left/it.secs,l:ms2(it.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause'};},
   act(a){const ph=S.ph;
    if(a==='main'){if(ph==='done'||ph==='idle')return 'close';if(ph==='reps')$('skip').click();else if(ph!=='ready')$('pause').click();}
    else if(a==='next'){if(ph==='reps'||ph==='work'||ph==='rest')$('skip').click();}
    else if(a==='prev'){if(ph==='ready'||ph==='idle'||ph==='done')return;let k=S.i;if(steps[k].t==='r'||(performance.now()-t0)<3000){k--;while(k>0&&steps[k].t!=='w')k--;}enter(Math.max(0,k));}
+   else if(a==='like'||a==='hate'){const st=steps[S.i],it=st&&items[st.i];if(it&&it.id)return BW.set(it.id,a==='like'?1:-1,EX[it.ex].nm);}
    else if(a==='snd')$('vo').click();else if(a==='extra')$('add').click();
    else if(a==='plus')bump(1);else if(a==='minus')bump(-1);
    else if(a==='ang'){ANG=(ANG+1)%3;store.set('bk.ang',ANG);$('angw').dataset.k='';}
-   else if(a==='close'){if(ph!=='done'&&ph!=='idle'){const q=$('quit');q.click();q.click();}idle();}}
+   else if(a==='close'){if(ph!=='done'&&ph!=='idle'){const q=$('quit');q.click();q.click();}build();idle();bwl();}}
  };}
-segs();build();idle();requestAnimationFrame(loop);
+const bwl=()=>BW.list($('bwl'),BWP,W.map(x=>x.id));
+BW.on(()=>{if(S.ph==='idle'){build();idle();}bwl();});
+segs();build();idle();bwl();requestAnimationFrame(loop);
 }
 
 </script>
@@ -3162,6 +3228,9 @@ $("info").innerHTML=`<h2>1週間の回し方</h2>
 {
 /* ================= data ================= */
 const P={
+sap:["腕は伸ばしたまま、上から太ももの前まで弧を描いて下ろす","脇の下（広背筋）で押し下げる。肩はすくめない","上体は少し前に倒して固定。反動を使わない"],
+spu:["ぶら下がって、肘は伸ばしたまま肩だけ下げる","体が数cm上がって、首が長くなる","下ろすときもゆっくり。肘を曲げたら懸垂になる"],
+erg:["脚で押してから、最後に肘を後ろへ引く","背中が温まるまで軽く、2分","肩はすくめず、胸を張ったまま"],
 dl:["すねをバーに付け、胸を張って脇を締める。肩はすくめない","お腹を固めて、床を脚で押して立つ。立ちきったらお尻を締めるだけ","下ろすときもバーは体に沿わせる。背中が丸まったらそのセットは終わり"],
 pend:["上体を床とほぼ平行に倒し、毎回バーを床から引く","みぞおちへ一気に引き、肘は体から45度","床で一度止めて、肩甲骨を伸ばしてから次"],
 wpull:["ぶら下がったら、まず肩を下げる。それから引く","胸をバーへ。顎を突き出さない","下ろしきる。8回できなければラットプルダウンで"],
@@ -3191,8 +3260,8 @@ dip:["少し前に傾いて胸に効かせる","肩が痛くなる手前の深�
 lc:["お尻を浮かせない","上げたらゆっくり戻す","足首は曲げたまま"],
 lr:["ぶら下がって体を揺らさない","脚を上げるより、骨盤を丸めるつもりで","ゆっくり下ろす"]
 };
-const RING={dl:["bar","hip","back"],pend:["back","elbow","hand"],wpull:["sh","chest","elbow"],fp:["hand","hand","sh"],pt:["hand","hand","sh"],slr:["elbow","hand","hand"],pup:["hand","back","sh"],warm:[null,"swing","hip"],vj:["arm","knee","land"],box:["box","knee","land"],pogo:["knee","toe","toe"],sq:["bar","knee","feet"],rdl:["hip","bar","back"],bul:["front","rknee","heel"],lp:["feet","knee","lock"],calf:["heel","top","knee"],bench:["sh","bar","feet"],row:["back","elbow","hand"],lat:["chest","elbow","back"],side:["hand","elbow","sh"],inc:["bench","hand","sh"],curl:["elbow","hand","sh"],push:["elbow","hand","hand"],sp:["back","hand","hip"],srow:["chest","elbow","back"],dip:["back","sh","elbow"],lc:["hip","foot","foot"],lr:["body","hip","foot"]};
-const PER={dl:3.4,pend:2.6,wpull:3.4,fp:2.6,pt:3.4,slr:3.2,pup:4.2,warm:1.6,vj:2.6,box:3.2,pogo:1.0,calf:2.4,side:2.4,curl:2.2,push:2.2};
+const RING={sap:["hand","back","elbow"],spu:["sh","sh","chest"],erg:["elbow","back","chest"],dl:["bar","hip","back"],pend:["back","elbow","hand"],wpull:["sh","chest","elbow"],fp:["hand","hand","sh"],pt:["hand","hand","sh"],slr:["elbow","hand","hand"],pup:["hand","back","sh"],warm:[null,"swing","hip"],vj:["arm","knee","land"],box:["box","knee","land"],pogo:["knee","toe","toe"],sq:["bar","knee","feet"],rdl:["hip","bar","back"],bul:["front","rknee","heel"],lp:["feet","knee","lock"],calf:["heel","top","knee"],bench:["sh","bar","feet"],row:["back","elbow","hand"],lat:["chest","elbow","back"],side:["hand","elbow","sh"],inc:["bench","hand","sh"],curl:["elbow","hand","sh"],push:["elbow","hand","hand"],sp:["back","hand","hip"],srow:["chest","elbow","back"],dip:["back","sh","elbow"],lc:["hip","foot","foot"],lr:["body","hip","foot"]};
+const PER={sap:3,spu:2.8,erg:2.4,dl:3.4,pend:2.6,wpull:3.4,fp:2.6,pt:3.4,slr:3.2,pup:4.2,warm:1.6,vj:2.6,box:3.2,pogo:1.0,calf:2.4,side:2.4,curl:2.2,push:2.2};
 const WK={dl:30,pend:35,wpull:40,fp:45,pt:50,slr:50,pup:50,vj:20,box:20,pogo:25,sq:45,bench:40,rdl:50,bul:100,lp:50,calf:45,row:60,side:40,lat:40,inc:40,curl:35,push:35,sp:40,srow:40,dip:35,lc:40,lr:40};
 const MOVE={dl:"バーベルを床に置き、プレートを付ける。最初はバーだけで",pend:"バーベルを床に。少し軽めのプレートで",wpull:"懸垂バーへ。ディップベルトがあれば付ける",fp:"ケーブルにロープを付け、目の高さにセット",pt:"ベンチを30度に起こし、軽いダンベル（1〜4kg）を用意",slr:"マットと軽いダンベルを用意",pup:"床に手をつける場所へ",vj:"広い場所へ。靴ひもを確認",box:"低めの箱を用意",pogo:"広い場所へ",sq:"ラックへ。セーフティバーを、しゃがんだ時のバーの高さより少し下にセット",rdl:"バーの重さを付け替える。最初は軽めで",bul:"ベンチとダンベルを用意",lp:"レッグプレスへ移動して重さをセット",calf:"段差を用意",bench:"ベンチへ。寝る前に足の位置を決める",row:"ダンベルとベンチを用意",lat:"ラットプルダウンへ",inc:"ベンチを30度に起こしてダンベルを用意",curl:"ダンベルを用意",sp:"背もたれのあるベンチとダンベルを用意",lc:"レッグカールのマシンへ",lr:"ぶら下がれるバーへ"};
 const EX=[
@@ -3265,7 +3334,7 @@ function pose(k,p){
   const leg=(an,hip,f,pick)=>{const kn=ik(an,hip,SH,TH,pick||fwd);seg(an,kn,f,'sh');seg(kn,hip,f,'th');seg(an,add(an,[.32,-AY+.02]),f,'ft');return kn;};
   const rect=(x0,y0,x1,y1)=>R.push(["r",x0,y0,x1,y1]);
   const line=(a,b,w)=>R.push(["l",a,b,w]);
-  const s=osc(p);
+  const s=osc(p)*(k==="spu"?.2:1);if(k==="spu")k="wpull";else if(k==="erg")k="srow";
   if(k==="warm"){const sw=32*Math.sin(2*Math.PI*p)*D2R,an=[0,AY],hip=[0,AY+2.03];rect(.75,0,.85,2.6);const kn=add(hip,[TH*Math.sin(sw),-TH*Math.cos(sw)]),a2=add(kn,[SH*Math.sin(sw-.08),-SH*Math.cos(sw-.08)]);seg(hip,kn,1);seg(kn,a2,1);leg(an,hip);const[sh,hd]=body(hip,2);const h=[.78,2.15],el=ik(sh,h,UA,FA,low);seg(sh,el);seg(el,h);spine(hip,sh);H.push(hd);m={swing:kn,hip};}
   else if(k==="vj"||k==="box"){const q=keys(k==="vj"?VJK:BXK,p);const x=q.x||0;if(k==="box")rect(.55,0,1.25,.5);const an=[x,AY+q.l],hip=[x+q.dx,AY+q.l+q.h];const[sh,hd]=body(hip,q.t);const[e2,h2]=armF(sh,q.a-8);seg(sh,e2,1);seg(e2,h2,1);leg(add(an,[-.08,0]),hip,1);const kn=leg(an,hip);spine(hip,sh);H.push(hd);const[el,h]=armF(sh,q.a);seg(sh,el);seg(el,h);m={arm:h,knee:kn,land:an,box:[.9,.5],hip};}
   else if(k==="pogo"){const l=.22*Math.abs(Math.sin(2*Math.PI*p));const an=[0,AY+l],hip=[-.03,AY+l+1.99];const[sh,hd]=body(hip,3);const[e2,h2]=armF(sh,6);seg(sh,e2,1);seg(e2,h2,1);leg(add(an,[-.08,0]),hip,1);const kn=leg(an,hip);spine(hip,sh);H.push(hd);const[el,h]=armF(sh,14);seg(sh,el);seg(el,h);m={knee:kn,toe:add(an,[.3,-.06])};}
@@ -3280,6 +3349,7 @@ function pose(k,p){
   else if(k==="inc"){line(add([-.35,.8],[.1,-.12]),add([-.35,.8],ang(-60,1.55)),.13);rect(-.6,.55,.2,.67);rect(-.25,0,-.15,.55);const hip=[-.35,.8];const[sh,hd]=body(hip,-60);const an=[.55,AY];leg(an,hip,0,high);spine(hip,sh);H.push(hd);const h=L2([sh[0]+.45,sh[1]+1.12],[sh[0]+.3,sh[1]+.15],s),el=ik(sh,h,UA,FA,low);seg(sh,el);seg(el,h);R.push(["d",h]);m={bench:add(hip,ang(-60,.7)),hand:h,sh};}
   else if(k==="lat"||k==="sp"){rect(-.7,.8,.2,.92);rect(-.3,0,-.2,.8);const hip=[-.3,1.0],kn=add(hip,[TH,0]),an=[kn[0]+.05,AY];seg(an,kn);seg(kn,hip);seg(an,add(an,[.3,-.08]));const t=k==="lat"?-15:0;if(k==="sp")line([-.45,.9],[-.45,2.6],.1);else rect(.55,1.12,.95,1.22);const[sh,hd]=body(hip,t);spine(hip,sh);H.push(hd);let h;if(k==="lat"){h=L2([sh[0]+.12,sh[1]+1.12],[sh[0]+.32,sh[1]-.02],s);line(h,[sh[0]+.15,4.05],.03);}else{h=L2([sh[0]+.1,sh[1]+1.15],[sh[0]+.18,sh[1]+.12],s);R.push(["d",h]);}const el=ik(sh,h,UA,FA,low);seg(sh,el);seg(el,h);m=k==="lat"?{chest:add(sh,[.15,-.2]),elbow:el,back:add(hip,ang(t,.62))}:{back:add(hip,ang(t,.62)),hand:h,hip};}
   else if(k==="curl"||k==="push"){const an=[0,AY],hip=[k==="push"?-.05:0,2.1];leg(an,hip);const t=k==="push"?10:2;const[sh,hd]=body(hip,t);spine(hip,sh);H.push(hd);const el=add(sh,[k==="push"?.06:.03,-UA]);const ph=(k==="curl"?lerp(8,140,s):lerp(100,5,s))*D2R;const h=add(el,[FA*Math.sin(ph),-FA*Math.cos(ph)]);seg(sh,el);seg(el,h);if(k==="curl")R.push(["d",h]);else line(h,[el[0]+.35,4.0],.03);m={elbow:el,hand:h,sh};}
+  else if(k==="sap"){const an=[0,AY],hip=[-.06,AY+2.0];leg(add(an,[-.08,0]),hip,1);const kn=leg(an,hip);const t=20;const[sh,hd]=body(hip,t);spine(hip,sh);H.push(hd);rect(2.35,0,2.5,4.3);const th=lerp(152,14,s)*D2R,L=UA+FA-.04;const h=add(sh,[L*Math.sin(th),-L*Math.cos(th)]),el=L2(sh,h,UA/(UA+FA));line(h,[2.35,4.0],.03);seg(sh,el);seg(el,h);R.push(["l",add(h,[0,-.12]),add(h,[0,.12]),.06]);m={hand:h,elbow:el,sh,back:add(hip,ang(t,.62))};}
   else if(k==="srow"){rect(-1,.45,-.2,.57);line([1.22,.2],[1.27,.95],.1);const hip=[-.6,.62],an=[1.12,.5];leg(an,hip,0,high);const[sh,hd]=body(hip,5);spine(hip,sh);H.push(hd);const h=L2([sh[0]+1.05,sh[1]-.3],[sh[0]+.2,sh[1]-.55],s),el=ik(sh,h,UA,FA,back);line(h,[2.3,.9],.03);seg(sh,el);seg(el,h);m={chest:add(sh,[.15,-.2]),elbow:el,back:add(hip,ang(5,.62))};}
   else if(k==="dip"){line([-.5,2],[.6,2],.08);rect(.45,0,.55,2);const hand=[.05,2],sh=L2([0,3.15],[-.12,2.62],s),t=lerp(4,22,s);const hip=[sh[0]-TO*Math.sin(t*D2R),sh[1]-TO*Math.cos(t*D2R)];const kn=add(hip,[.05,-TH]),ft=add(kn,[-.85,.35]);seg(hip,kn);seg(kn,ft);spine(hip,sh);H.push(add(sh,ang(t,.12+HD)));const el=ik(sh,hand,UA,FA,back);seg(sh,el);seg(el,hand);m={back:add(hip,ang(t,.62)),sh,elbow:el};}
   else if(k==="lc"){rect(-1.7,.6,.9,.72);rect(-1.4,0,-1.3,.6);rect(.6,0,.7,.6);const hip=[-.15,.86],sh=[1.1,.86];H.push([1.43,.9]);const kn=[-1.2,.86];const ph=lerp(3,110,s)*D2R;const ft=add(kn,[-SH*Math.cos(ph),SH*Math.sin(ph)]);seg(hip,kn);seg(kn,ft);seg(ft,add(ft,[-.05,.3]));spine(hip,sh);R.push(["d",ft]);const h=[1.25,.6],el=ik(sh,h,UA,FA,low);seg(sh,el);seg(el,h);m={hip,foot:ft};}
@@ -3333,6 +3403,8 @@ function figSVG(k,p,ring,lab,a){
 /* ===== 立体(斜め・後ろ)。横の図の関節に、左右の幅を足して3Dにする ===== */
 const ANGN=["横","斜め","後ろ"];let ANG=+store.get("gym-ang",0)||0;
 const NO3={slr:1};
+/* 準備の背中種目の図: spu=懸垂の図の小さい版、erg=ケーブルロウの図、sap=新しい図 */
+setTimeout(()=>{[["spu","wpull"],["erg","srow"],["sap","lat"]].forEach(([a,b])=>[WZ,PZ,HOTG].forEach(T=>{if(T[a]==null&&T[b]!=null)T[a]=T[b];}));HOTG.sap=["lat"];WZ.sap={h:.3,e:.4,k:.2,a:.2};},0);
 const lp=(a,b)=>s=>lerp(a,b,s);
 /* 体の左右の幅(片側、gym の単位。肩の関節=.38) h=手 e=肘 k=膝 a=足首 */
 const WZ={sq:{h:.78,e:.62,k:.42,a:.36},dl:{h:.48,e:.44,k:.24,a:.2},rdl:{h:.45,e:.42,k:.22,a:.2},bench:{h:.85,e:.7,k:.5,a:.55},pend:{h:.62,e:.6,k:.25,a:.22},row:{h:.32,e:.38,k:.22,a:.25},
@@ -3491,7 +3563,7 @@ function render(){
   const list=EX.filter(e=>e.d===cur),sets=list.reduce((a,e)=>a+e.sets,0);
   $("day").innerHTML=`<div class="dayhead"><h3 class="disp">${cur==="T"?"今日：下半身・限界突破":cur+"　"+DAYS[cur].t}</h3><p>${list.length-1}種目・${sets}セット・${DAYS[cur].min}分</p></div><button class="golive" type="button" data-golive="${cur}">▶ この日で始める</button>`+(cur==="T"?`<p class="next">脚を出し切る日。明日（金）は休んで、次は月曜のAから始める。終わったら30分以内に食べる。</p>`:"")+`<ol class="ses">${list.map(item).join("")}</ol>`;
 }
-function pick(d){cur=d;if(d!=="T")store.set("gym-day",d);render();}
+function pick(d){cur=d;if(d!=="T")store.set("gym-day",d);render();if(window.BW&&$("bwl").dataset)BW.list($("bwl"),GBW,bwToday(d).map(x=>x.id));}
 
 /* ================= map ================= */
 {const tot=k=>EX.filter(e=>e.p===k&&e.d!=="T").reduce((a,e)=>a+e.sets,0);const mx=Math.max(...PARTS.map(([k])=>tot(k)));
@@ -3499,6 +3571,21 @@ let h='<span></span>'+WKD.map(k=>`<button class="hd" type="button" data-day="${k
 PARTS.forEach(([k,label])=>{h+=`<div class="part">${label}</div>`;WKD.forEach(d=>{h+='<div class="cell">'+EX.filter(e=>e.p===k&&e.d===d).map(e=>`<button class="chip c-${e.r}" type="button" data-ex="${e.id}"><b>${e.s}</b><span>${e.sets}×${short(e.reps)}</span></button>`).join("")+'</div>';});h+=`<div class="vbar${k==="jump"?" j":""}"><span class="n">${tot(k)}セット</span><span class="t"><i style="width:${Math.round(tot(k)/mx*100)}%"></i></span></div>`;});
 $("grid").innerHTML=h;}
 
+
+/* ================= 準備で背中を温める(毎回ランダム・好き/嫌い) ================= */
+const GBW=[
+ {id:"g-erg",k:"erg",n:"ローイングマシン（軽く）",dose:"2分",d:120,mus:"背中全体・脚"},
+ {id:"g-lat",k:"lat",n:"軽いラットプルダウン",dose:"15回",d:50,mus:"広背筋（脇の下）"},
+ {id:"g-sap",k:"sap",n:"ストレートアーム・プルダウン",dose:"15回",d:50,mus:"広背筋（脇の下の背中側）"},
+ {id:"g-fp",k:"fp",n:"軽いフェイスプル",dose:"15回",d:50,mus:"肩の後ろ・肩甲骨の間"},
+ {id:"g-srow",k:"srow",n:"軽いケーブルロウ",dose:"15回",d:50,mus:"背中の真ん中・広背筋"},
+ {id:"g-spu",k:"spu",n:"スキャプラ・プルアップ",dose:"8回",d:40,mus:"広背筋の下・僧帽筋の下部"},
+ {id:"g-pt",k:"pt",n:"インクライン・リアレイズ（1〜2kg）",dose:"12回",d:45,mus:"肩甲骨の間（僧帽筋の中部・下部）"},
+ {id:"g-pup",k:"pup",n:"プッシュアッププラス",dose:"10回",d:45,mus:"脇の下の前（前鋸筋）"},
+ {id:"g-row",k:"row",n:"片手ダンベルロウ（軽め）",dose:"左右10回",d:70,mus:"広背筋・背中の真ん中"}];
+function bwToday(d){const key="gym-bw-"+today+"-"+d;let ids=store.get(key,null);
+ if(!ids){ids=BW.pick(GBW,3,today+d).map(x=>x.id);store.set(key,ids);}
+ return ids.map(id=>GBW.find(x=>x.id===id)).filter(Boolean);}
 /* ================= live ================= */
 const secs=r=>{const m=/(\d+)分/.exec(r),s=/(\d+)秒/.exec(r);return(m?+m[1]*60:0)+(s?+s[1]:0)||60;};
 const WSTEPS=[["3分バイクか早歩き",180],["脚を前後に振る　左右10回ずつ",90],["脚を左右に振る　左右10回ずつ",60],["股関節を大きく回す",30],["自重スクワット10回",60]];
@@ -3506,7 +3593,7 @@ function build(d){
   const L=EX.filter(e=>e.d===d),PH=[];let first=true;
   for(let i=0;i<L.length;i++){
     const e=L[i];
-    if(e.r==="warm"){WSTEPS.forEach((s,j)=>PH.push({e,t:"warm",d:s[1],txt:s[0],step:j+1}));continue;}
+    if(e.r==="warm"){WSTEPS.forEach((s,j)=>PH.push({e,t:"warm",d:s[1],txt:s[0],step:j+1}));bwToday(d).forEach((x,j,a)=>{PH.push({e:{...e,n:x.n,k:x.k},t:"warm",d:x.d,txt:x.dose,bw:x,step:j+1,of:a.length});if(j<a.length-1)PH.push({e,t:"rest",d:15,bwr:1,set:1,sets:1});});continue;}
     const f=e.pair?L[i+1]:null;
     PH.push({e,t:"move",d:first?30:40,txt:MOVE[e.k]||"次の種目の準備"+(f?"。"+f.n+"も用意":"")});first=false;
     if(e.pre){if(/バーだけ/.test(e.pre)){PH.push({e,t:"work",d:40,wu:"バーだけ×8回"},{e,t:"rest",d:45,wu:1},{e,t:"work",d:30,wu:"軽め×5回"},{e,t:"rest",d:75,wu:1});}else PH.push({e,t:"work",d:35,wu:"軽め×8回"},{e,t:"rest",d:60,wu:1});}
@@ -3652,30 +3739,36 @@ $("lquit").addEventListener("click",ev=>{const b=ev.currentTarget;
   start(){this.go(wd());},
   state(){const done=S.i>=PH.length,p=PH[Math.min(S.i,PH.length-1)],e=p.e;
    const t=performance.now()/1000,fdt=Math.min(.1,t-lt3);lt3=t;
-   const pi=Math.floor(S.el/6)%3,ring=p.t==="warm"?RING.warm[p.step<=1?0:p.step<=3?1:2]:RING[e.k][pi];
+   const pn=p.bwr&&PH[S.i+1]?PH[S.i+1]:null;const pi=Math.floor(S.el/6)%3,ring=pn?RING[pn.e.k][0]:p.t==="warm"&&!p.bw?RING.warm[p.step<=1?0:p.step<=3?1:2]:RING[e.k][pi];
    if(S.run||done)ph3=(ph3+fdt*(p.t==="work"?1:.5)/(PER[e.k]||2.6))%1;
-   const f=figSVG(e.k,RM.matches?.5:ph3,ring,true,angOf(e.k,ANG));
+   const fk=pn?pn.e.k:e.k,f=figSVG(fk,RM.matches?.5:ph3,ring,true,angOf(fk,ANG));
    const o={ctx:(S.day==="T"?"下半身":"ジム "+S.day+"の日")+" ・ 経過 "+fmt(S.total),svg:f.h,vb:f.vb,ang:NO3[e.k]?null:ANGN[ANG]};
    if(done){const q=S.quit;return {...o,title:q!=null?"おつかれ。":"出し切った。",sub:q!=null?(q?"途中で終了。ここまでの"+q+"セットを記録した。":"途中で終了。終えたセットはなかった。"):"30分以内に食べる。次のジムは1日空けてから。",big:null,frac:1,l:fmt(S.total),r:"",main:"done",done:true,snd:S.snd};}
    const left=leftOf(p),lt=(p.t==="work"&&p.last&&e.max)?e.lim:(p.t==="rest"&&p.nextLast&&e.max)?"次のセット："+e.lim:(e.k==="sq"&&p.t==="move")?"セーフティバーは必ずセット":"";
    let sub,big,main=S.run?"pause":"play";
-   if(p.t==="warm"){sub=p.txt+"（準備 "+p.step+"/5）";big={n:fmt(left),m:"time"};}
+   if(p.bw){sub="準備で背中を温める "+p.step+"/"+p.of+" ・ 効く："+p.bw.mus;const rn=/(\d+)回/.exec(p.bw.dose);if(rn){big={n:rn[1],u:"回",m:"rep"};if(S.run)main="check";}else big={n:fmt(left),m:"time"};}
+   else if(p.t==="warm"){sub=p.txt+"（準備 "+p.step+"/5）";big={n:fmt(left),m:"time"};}
    else if(p.t==="move"){sub="準備："+p.txt;big={n:fmt(left),m:"ready"};}
+   else if(p.bwr){const q=PH[S.i+1];sub="ひと息 ・ 準備 "+(q&&q.bw?q.step+"/"+q.of+" ・ "+q.bw.dose:"");big={n:fmt(left),m:"rest"};}
    else if(p.t==="rest"){sub="休憩 ・ 次は "+(p.pairRest?nm(p.e):nm(e))+" "+p.set+"/"+p.sets+"セット";big={n:fmt(left),m:"rest"};}
    else{const rp=p.wu?((/×(\d+)回/.exec(p.wu)||[])[1]||""):short(e.reps);sub=p.wu?"ウォームアップ："+p.wu:"セット "+p.set+" / "+p.sets+(p.pair?" ・ 交互":"");big={n:rp,u:"回",m:"rep"};if(S.run)main="check";}
    if(lt)sub+=" ・ "+lt;
    const nx=p.t==="rest"&&p.pairRest?p.e:e;
-   return {...o,title:p.t==="rest"?"次："+nm(nx):e.n,sub,big,frac:Math.min(1,S.el/(p.d+S.ext)),l:fmt(S.el),r:p.t==="work"?"目安 "+fmt(p.d+S.ext):"-"+fmt(left),main,snd:S.snd,extra:p.t==="rest"?"＋15秒":null,
-    info:()=>{const k=nx.k;return {html:`<h3>${esc(nx.n)}</h3><ol class="rp-pts">${(P[k]||[]).map(x=>`<li>${x}</li>`).join("")}</ol>`+(nx.max&&nx.lim?`<p class="rp-lim">${esc(nx.lim)}</p>`:"")+(GB[k]?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg>`:""),
+   const bwN=p.bwr&&PH[S.i+1]?PH[S.i+1]:null;
+   return {...o,title:bwN?"次："+bwN.e.n:p.t==="rest"?"次："+nm(nx):e.n,pref:p.bw?{id:p.bw.id,n:p.bw.n,v:BW.get(p.bw.id)}:null,sub,big,frac:Math.min(1,S.el/(p.d+S.ext)),l:fmt(S.el),r:p.t==="work"||(p.bw&&main==="check")?"目安 "+fmt(p.d+S.ext):"-"+fmt(left),main,snd:S.snd,extra:p.t==="rest"?"＋15秒":null,
+    info:()=>{const k=(bwN?bwN.e:nx).k;return {html:`<h3>${esc((bwN?bwN.e:nx).n)}</h3>`+((p.bw||(bwN&&bwN.bw))?`<p class="rp-mus">効く場所 <b>${(p.bw||bwN.bw).mus}</b></p>`:"")+`<ol class="rp-pts">${(P[k]||[]).map(x=>`<li>${x}</li>`).join("")}</ol>`+(nx.max&&nx.lim?`<p class="rp-lim">${esc(nx.lim)}</p>`:"")+(GB[k]?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg>`:""),
      fig:GB[k]?(ms=>{const tt=ms/1000,cy=tt%6,ca=cy<2.4?0:cy<2.9?(cy-2.4)/.5:cy<5.5?1:1-(cy-5.5)/.5;const r=cmpSVG(k,(tt/(PER[k]||2.6))%1,ca);return r?{vb:r.vb,h:r.h}:null;}):null};}};},
   act(a){const done=S.i>=PH.length,p=PH[Math.min(S.i,PH.length-1)];
-   if(a==="main"){if(done)return "close";if(p.t==="work"&&S.run)$("lnext").click();else $("lplay").click();}
+   if(a==="main"){if(done)return "close";if((p.t==="work"||(p.bw&&/回/.test(p.bw.dose)))&&S.run)$("lnext").click();else $("lplay").click();}
+   else if((a==="like"||a==="hate")&&p.bw){return BW.set(p.bw.id,a==="like"?1:-1,p.bw.n);}
    else if(a==="next"){if(!done)$("lnext").click();}else if(a==="prev")$("lprev").click();
    else if(a==="snd")$("lsnd").click();else if(a==="extra")$("lplus").click();
    else if(a==="ang")setAng((ANG+1)%3);
    else if(a==="close"){if(!done){const b=$("lquit");b.click();b.click();}}}
  };}
-render();lbar();view("today");glog();requestAnimationFrame(tick);
+const bwl=()=>BW.list($("bwl"),GBW,bwToday(cur).map(x=>x.id));
+BW.on(()=>{/* 始める前なら今日の準備を選び直す */const busy=S.total>0&&S.i<PH.length&&S.quit==null;Object.keys(DAYS).forEach(d=>{if(!(busy&&d===S.day))store.set("gym-bw-"+today+"-"+d,null);});if(!busy){PH=build(S.day);lbar();}bwl();});
+render();bwl();lbar();view("today");glog();requestAnimationFrame(tick);
 }
 
 </script>
@@ -3707,7 +3800,7 @@ render();lbar();view("today");glog();requestAnimationFrame(tick);
  function act(a){if(!K)return;const A=RUNP[K];
   if(a==="info"){sheet(!shOpen);return;}if(a==="shut"){sheet(false);return;}
   if(a==="close"){const s=A.state();if(s.done||Date.now()-closeT<3000){close();}else{closeT=Date.now();toast("もう一度押すと終了（ここまでは記録）");}return;}
-  const r=A.act(a);if(r==="close")close();sig="";}
+  const r=A.act(a);if(r==="close")close();else if(a==="like")toast(r>0?"♥ 好きに入れた。次から出やすくなる":"好きを取り消した");else if(a==="hate")toast(r<0?"⊖ 次から出さない（解説で戻せる）":"嫌いを取り消した");sig="";}
  R.addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(b)act(b.dataset.rp);});
  addEventListener("keydown",e=>{if(!K)return;if(e.key===" "){e.preventDefault();act("main");}else if(e.key==="Escape"){shOpen?sheet(false):act("close");}});
  function frame(){if(K&&RUNP[K]){let s;try{s=RUNP[K].state()}catch(err){console.error(err);}
@@ -3715,13 +3808,13 @@ render();lbar();view("today");glog();requestAnimationFrame(tick);
    q(".rp-title").textContent=s.title||"";q(".rp-sub").textContent=s.sub||"";
    const bg=q(".rp-big");bg.innerHTML=s.big?`<span class="rp-m ${s.big.m}">${M[s.big.m]||""}</span><b>${s.big.n}${s.big.u?`<small>${s.big.u}</small>`:""}</b>`:"";
    q(".rp-fill").style.width=(Math.max(0,Math.min(1,s.frac||0))*100)+"%";q(".rp-l").textContent=s.l||"";q(".rp-r").textContent=s.r||"";
-   const g=[s.main,s.snd,s.ang,!!s.step,s.extra,!!s.done].join("|");
+   const g=[s.main,s.snd,s.ang,!!s.step,s.extra,!!s.done,s.pref?s.pref.id+s.pref.v:""].join("|");
    if(g!==sig){sig=g;const mb=q(".rp-main");mb.className="rp-main"+(s.main==="check"||s.main==="done"?" check":"");mb.innerHTML=IC[s.main==="done"?"check":s.main]||IC.play;
     mb.setAttribute("aria-label",{pause:"一時停止",play:"再開",check:"できた・次へ",done:"終わって閉じる"}[s.main]||"");
     q("[data-rp=snd]").innerHTML=(s.snd?IC.snd1:IC.snd0)+"<span>音"+(s.snd?"オン":"オフ")+"</span>";
     const ab=q("[data-rp=ang]");ab.style.visibility=s.ang?"visible":"hidden";
     q("[data-rp=prev]").style.visibility=q("[data-rp=next]").style.visibility=s.done?"hidden":"visible";
-    q(".rp-foot").innerHTML=s.step?'<button class="pm" data-rp="minus" aria-label="1回減らす">−</button><span class="lb">できた回数に合わせる</span><button class="pm" data-rp="plus" aria-label="1回増やす">＋</button>':s.extra?`<button class="ex" data-rp="extra">${s.extra}</button>`:"";}
+    const pf=s.pref;q(".rp-foot").innerHTML=(pf?`<button class="pf" data-rp="hate" aria-pressed="${pf.v<0}" aria-label="嫌い・次から出さない"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>${pf.v<0?"出さない":"嫌い"}</span></button>`:"")+'<div class="mid">'+(s.step?'<button class="pm" data-rp="minus" aria-label="1回減らす">−</button><span class="lb">回数を直す</span><button class="pm" data-rp="plus" aria-label="1回増やす">＋</button>':s.extra?`<button class="ex" data-rp="extra">${s.extra}</button>`:"")+'</div>'+(pf?`<button class="pf" data-rp="like" aria-pressed="${pf.v>0}" aria-label="好き・出やすくする"><svg viewBox="0 0 24 24" class="i"${pf.v>0?' style="fill:#1ed760;stroke:#1ed760"':""}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>好き</span></button>`:"");}
    if(s.ang){const al=q("[data-rp=ang] span");if(al.textContent!==s.ang)al.textContent=s.ang;}
    if(shOpen&&shFig){const a=q(".rp-shbody svg.rp-anim");if(a){const f=shFig(performance.now()-t0);if(f){a.setAttribute("viewBox",f.vb);a.innerHTML=f.h;}}}}}
   requestAnimationFrame(frame);}
