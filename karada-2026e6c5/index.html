@@ -689,6 +689,11 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
 #prog-back .main .player{display:none}
 #prog-back .main{grid-template-columns:minmax(0,1fr)!important}
 #prog-pos .bed .player{display:none}
+/* ===== 文章の解説は出さない(ユーザー指定 2026-12-23)。名前・回数・短い札・図は残す ===== */
+#prog-gym .fc .how,#prog-gym .note,#prog-gym .lead,#prog-gym dl.rules,#prog-gym .legend span:last-child,#prog-gym .next,
+#prog-back header .sub,#prog-back .note,#prog-back .info ul,#prog-back .info section:not(:first-child),#prog-back .logs .empty,#b-logNote,
+#prog-pos .top .sub,#prog-pos .ex .cap,#prog-pos .dz>.note,#prog-pos .dtrig,#prog-pos #p-info,#prog-pos .dcard .feel,
+.bwn,.rp-sheet p.rp-how{display:none!important}
 /* ===== 実施中の画面(3つ共通) ===== */
 #runp{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;color-scheme:dark;color:#fff;background:linear-gradient(180deg,#14566b 0%,#0a3443 45%,#06222e 100%);padding:max(6px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));font-family:"Zen Kaku Gothic New",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;
  --muted:#5d6d72;--mut:#5d6d72;--card:#fff;--vol:#e2e8ea;--prop:#b4c2c7;--jump:#ffd400;--A:#d7262e;--B:#1f5fd1;--C:#1f9d55;--floor:#06222e;--co:#0e6e8c;--coT:#eaf6fa;--hot:#ff2e7e;--steel:#8aa3ad}
@@ -697,10 +702,30 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
 #runp svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .rp-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:48px}
 .rp-top button{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
-.rp-ctx{text-align:center;font-size:13px;font-weight:700;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-ctx{text-align:center;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rp-art{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:6px 0 14px;container-type:size}
 .rp-card{position:relative;width:min(100cqw,100cqh*1.08);height:min(100cqh,100cqw/1.08);border-radius:14px;overflow:hidden;color-scheme:light;background:#eef4f6;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .rp-card svg{position:absolute;inset:0;width:100%;height:100%}
+.rp-card{touch-action:pan-y;cursor:pointer}
+.rp-hitb{position:absolute;right:6px;top:6px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:18px!important;opacity:.85;background:rgba(6,34,46,.82)!important;color:#fff!important;font-size:12px!important;font-weight:800}
+.rp-tip{position:absolute;left:8px;right:8px;bottom:26px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.9);color:#0c2a35;font-size:13px;font-weight:700;line-height:1.35;text-align:center}
+.rp-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;align-items:center;justify-content:center;gap:5px;color:#5d6d72;font-size:10px;font-weight:700}
+.rp-dots i{width:6px;height:6px;border-radius:50%;background:#b9c7cc}.rp-dots i.on{background:#06222e}.rp-dots span{margin-left:4px}
+/* iOSのホーム画面版で下に隙間が出ても同じ色にする */
+html.lock-run,html.lock-run body{background:#06222e!important}
+#runp{height:100vh;height:100lvh;bottom:auto}
+.bmap{display:block;width:100%;max-width:440px;margin:4px auto}
+.bmap .sil *{fill:#ecd8c6;stroke:#c9a98e;stroke-width:1}
+.bmap .z{fill:rgba(0,0,0,.04);stroke:rgba(0,0,0,.12);stroke-width:1;cursor:pointer}
+.bmap .z.t{fill:rgba(255,46,126,.55);stroke:#ff2e7e}
+.bmap .z.f{stroke:#12b04f;stroke-width:3;fill:rgba(30,215,96,.35)}
+.bmap .z.t.f{fill:rgba(255,46,126,.55)}
+.bmap text{font-size:11px;font-weight:700;fill:#5d6d72}
+.bleg{display:flex;gap:14px;font-size:13px;font-weight:700;margin:2px 0 4px}
+.bleg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bleg .lt::before{background:rgba(255,46,126,.55);border:1px solid #ff2e7e}.bleg .lf::before{background:rgba(30,215,96,.35);border:2px solid #12b04f}
+.rp-sheet p.bline{margin:4px 0;font-size:14px}.rp-sheet p.bline b{display:inline-block;min-width:4em;color:#5d6d72}
+.rp-sheet p.bwarn{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:#fff1d6;font-weight:700;font-size:14px}
 .rp-meta{display:flex;align-items:flex-end;gap:12px;min-height:76px}
 .rp-meta .t{flex:1 1 auto;min-width:0}
 .rp-title{font:800 22px/1.25 "Zen Kaku Gothic New",sans-serif;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -716,7 +741,7 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
 .rp-fill::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#fff}
 .rp-times{display:flex;justify-content:space-between;font:500 12px "Space Grotesk",sans-serif;opacity:.7;margin-top:8px;font-variant-numeric:tabular-nums}
 .rp-ctl{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:14px;margin-top:10px}
-.rp-ctl .sm{width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;opacity:.9}
+.rp-ctl .sm{width:60px;height:52px;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;opacity:.9}
 .rp-ctl .sm.l{justify-self:start}.rp-ctl .sm.r{justify-self:end}
 .rp-ctl .sm svg.i{width:22px;height:22px}
 .rp-ctl .sk{width:56px;height:56px;display:flex;align-items:center;justify-content:center}
@@ -1174,10 +1199,10 @@ details.kai>summary small{font-weight:500;font-size:13px;color:var(--mute);margi
 </main>
 <div id="runp" hidden role="dialog" aria-modal="true" aria-label="実施中">
 <div class="rp-top"><button data-rp="close" aria-label="閉じる"><svg viewBox="0 0 24 24" class="i"><path d="M6 9l6 6 6-6"/></svg></button><div class="rp-ctx"></div><button data-rp="info" aria-label="解説"><svg viewBox="0 0 24 24" class="i" style="fill:currentColor;stroke:none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
-<div class="rp-art"><div class="rp-card"><svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div></div>
+<div class="rp-art"><div class="rp-card"><svg viewBox="0 0 240 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><button class="rp-hitb" data-rp="map" type="button" aria-label="効く場所">◎</button><div class="rp-tip" hidden></div><div class="rp-dots"></div></div></div>
 <div class="rp-meta"><div class="t"><h2 class="rp-title"></h2><div class="rp-sub"></div></div><div class="rp-big"></div></div>
 <div class="rp-bar"><div class="rp-track"><div class="rp-fill"></div></div><div class="rp-times"><span class="rp-l"></span><span class="rp-r"></span></div></div>
-<div class="rp-ctl"><button class="sm l" data-rp="snd" aria-label="音"></button><button class="sk" data-rp="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="2.6" height="14" rx="1"/><path d="M19.5 5.6v12.8a.8.8 0 0 1-1.2.7L9 12.7a.8.8 0 0 1 0-1.4l9.3-6.4a.8.8 0 0 1 1.2.7z"/></svg></button><button class="rp-main" data-rp="main"></button><button class="sk" data-rp="next" aria-label="次へ"><svg viewBox="0 0 24 24"><rect x="16.9" y="5" width="2.6" height="14" rx="1"/><path d="M4.5 5.6v12.8a.8.8 0 0 0 1.2.7L15 12.7a.8.8 0 0 0 0-1.4L5.7 4.9a.8.8 0 0 0-1.2.7z"/></svg></button><button class="sm r" data-rp="ang" aria-label="見る向き"><svg viewBox="0 0 24 24" class="i"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span></span></button></div>
+<div class="rp-ctl"><button class="sm l" data-rp="snd" aria-label="音"></button><button class="sk" data-rp="prev" aria-label="前へ"><svg viewBox="0 0 24 24"><rect x="4.5" y="5" width="2.6" height="14" rx="1"/><path d="M19.5 5.6v12.8a.8.8 0 0 1-1.2.7L9 12.7a.8.8 0 0 1 0-1.4l9.3-6.4a.8.8 0 0 1 1.2.7z"/></svg></button><button class="rp-main" data-rp="main"></button><button class="sk" data-rp="next" aria-label="次へ"><svg viewBox="0 0 24 24"><rect x="16.9" y="5" width="2.6" height="14" rx="1"/><path d="M4.5 5.6v12.8a.8.8 0 0 0 1.2.7L15 12.7a.8.8 0 0 0 0-1.4L5.7 4.9a.8.8 0 0 0-1.2.7z"/></svg></button><button class="sm r" data-rp="map" aria-label="効いてる場所を選ぶ"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="4.5" r="2.2"/><path d="M5 8.5h14M12 8.5v6M12 14.5l-3.5 7M12 14.5l3.5 7"/><circle cx="12" cy="11" r="2.4" style="fill:#ff2e7e;stroke:none"/></svg><span>効いてる</span></button></div>
 <div class="rp-foot"></div>
 <div class="rp-toast" hidden></div>
 <div class="rp-shade" data-rp="shut" hidden></div>
@@ -2783,15 +2808,15 @@ $('menu').onclick=jump;$('menu').onkeydown=e=>{if(e.key==='Enter')jump(e)};
   label:()=>'▶ スタート',
   start(){if(S.ph==='idle'||S.ph==='done'){if(S.ph==='done')idle();$('go').click();}window.runOpen('back');},
   state(){const now=performance.now();if(!S.paused)fz=now-t0;const X=EX[cur];
-   const o={ctx:'自室 '+DAYS[day].nm+(S.ph==='idle'||S.ph==='done'||S.ph==='ready'?'':' ・ '+steps.slice(0,S.i+1).filter(x=>x.t==='w').length+' / '+steps.filter(x=>x.t==='w').length+' セット'),svg:fig(cur,fz),vb:'0 0 240 200',snd:voice,ang:NO3[cur]?null:(ANG===2&&X.v=='s'&&Math.abs((BK[cur]||[-1,0])[0])<=.5?'足側':ANGN[ANG]),
-    info:()=>{const C=CK[cur];return {html:`<h3>${X.nm}</h3><p class="rp-mus">効く場所 <b>${X.mus}</b></p><ul>${X.cue.map(c=>`<li>${c}</li>`).join('')}</ul>`+(C?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><p class="rp-ok">${C.ok}</p><p class="rp-ng">${C.ng}</p><p>${C.how}</p>`:''),fig:C?(ms=>({vb:'0 0 240 200',h:cfig(cur,ms)})):null};}};
+   const cu=X.cue||[];const o={hot:HM[cur]||[],exk:'back:'+cur,exn:X.nm,tip:cu.length?cu[Math.floor(Date.now()/6000)%cu.length]:null,ctx:'自室 '+DAYS[day].nm+(S.ph==='idle'||S.ph==='done'||S.ph==='ready'?'':' ・ '+steps.slice(0,S.i+1).filter(x=>x.t==='w').length+' / '+steps.filter(x=>x.t==='w').length+' セット'),svg:fig(cur,fz),vb:'0 0 240 200',snd:voice,ang:NO3[cur]?null:(ANG===2&&X.v=='s'&&Math.abs((BK[cur]||[-1,0])[0])<=.5?'足側':ANGN[ANG]),
+    info:()=>{const C=CK[cur];return {html:`<h3>${X.nm}</h3><p class="rp-mus">効く場所 <b>${X.mus}</b></p><ul>${X.cue.map(c=>`<li>${c}</li>`).join('')}</ul>`+(C?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><p class="rp-ok">${C.ok}</p><p class="rp-ng">${C.ng}</p>`:''),fig:C?(ms=>({vb:'0 0 240 200',h:cfig(cur,ms)})):null};}};
    if(S.ph==='done'||S.ph==='idle')return {...o,title:$('exn').textContent,sub:$('si').textContent,big:null,frac:1,l:'',r:'',main:'done',done:true};
    if(S.ph==='ready'){const c=Math.max(1,3-Math.floor((Date.now()-S.rt)/800));return {...o,title:EX[items[0].ex].nm,sub:'まもなく始まる',big:{n:c,m:'ready'},frac:0,l:'',r:'',main:'pause'};}
    const st=steps[S.i],it=items[st.i];o.pref=it.wu&&it.id&&st.t==='w'?{id:it.id,n:EX[it.ex].nm,v:BW.get(it.id)}:null;
-   if(S.ph==='reps'){const el=fz/1000,tg=it.reps*per(it);return {...o,title:EX[it.ex].nm,sub:(it.wu?'準備で背中を温める ・ 効く：'+X.mus:st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:$('rv').textContent,u:'回',m:'rep'},frac:Math.min(1,el/tg),l:ms2(el),r:'目安 '+ms2(tg),main:'check',step:true};}
+   if(S.ph==='reps'){const el=fz/1000,tg=it.reps*per(it);return {...o,title:EX[it.ex].nm,sub:(it.wu?'準備 ・ '+X.mus:st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:$('rv').textContent,u:'回',m:'rep'},frac:Math.min(1,el/tg),l:ms2(el),r:'目安 '+ms2(tg),main:'check',step:true};}
    const left=leftS();
    if(S.ph==='rest'){const nx=items[st.nx],ns=st.nx===st.i?st.s+1:1;return {...o,title:'次：'+EX[nx.ex].nm,sub:'休憩 ・ '+(nx.wu?'ウォームアップ':ns+' / '+nx.sets+' セット ・ '+(nx.secs?nx.secs+'秒':nx.reps+'回')),big:{n:left,u:'秒',m:'rest'},frac:1-left/st.secs,l:ms2(st.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause',extra:'＋15秒'};}
-   return {...o,title:EX[it.ex].nm,sub:(it.wu?'準備で背中を温める ・ 効く：'+X.mus:st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:left,u:'秒',m:'time'},frac:1-left/it.secs,l:ms2(it.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause'};},
+   return {...o,title:EX[it.ex].nm,sub:(it.wu?'準備 ・ '+X.mus:st.s+' / '+it.sets+' セット')+(it.tip?' ・ '+it.tip:''),big:{n:left,u:'秒',m:'time'},frac:1-left/it.secs,l:ms2(it.secs-left),r:'-'+ms2(left),main:S.paused?'play':'pause'};},
   act(a){const ph=S.ph;
    if(a==='main'){if(ph==='done'||ph==='idle')return 'close';if(ph==='reps')$('skip').click();else if(ph!=='ready')$('pause').click();}
    else if(a==='next'){if(ph==='reps'||ph==='work'||ph==='rest')$('skip').click();}
@@ -3081,6 +3106,8 @@ function chinLift(ms){
  return h}
 
 
+/* 文章は最初の一文だけ(かっこの中の「。」では切らない) */
+const s1=t=>{let d=0;for(let i=0;i<t.length;i++){const c=t[i];if(c==="（"||c==="(")d++;else if(c==="）"||c===")")d--;else if(c==="。"&&d<=0)return t.slice(0,i);}return t;};
 const BED=[
 {n:"チンタック→頭上げ",hit:"首の前の深い筋（頸長筋・頭長筋）。喉の両脇がプルプルする。頭を背骨の真上に引き戻して支える筋で、頭が前に出た姿勢（ストレートネック）を戻す。",pose:"仰向け",sec:210,cap:"横から見た図。仰向けで顔は天井、頭と首のアップ",how:["枕を外して仰向け（顔は天井）","前半（低負荷）：頭はベッドに付けたまま、うなずくように顎を引いて10秒×6回。研究で一番根拠がある形","後半（合図のあと）：顎を引いたまま頭を1〜2cm浮かせて10秒×7回。顎が上がって頭が前に出たら1回終わり"],cue:"前半は頭を付けたまま顎を引いて10秒。合図のあとは頭を1〜2cm浮かせて10秒",half:"頭を浮かせる",
  raw:chinLift,r:rChin,po:{a:{q:0},b:{q:1}},fr:[["a",900,"楽に寝る"],["b",800,"顎を引く"],["b",3200,"浮かせてキープ"],["a",800,"下ろす"]]},
@@ -3102,7 +3129,7 @@ const TOT=BED.reduce((a,b)=>a+b.sec,0);
 let B={i:-1,end:0,rem:0,run:false,tm:0,half:0};let snd=store.get("pos.snd",true);
 let ac=null;function beep(f,d,at=0){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
 const mmss=s=>Math.floor(s/60)+":"+String(Math.max(0,Math.ceil(s)%60)).padStart(2,"0");
-function renderList(){$("bedlist").innerHTML=BED.map((b,i)=>`<li class="${i===B.i?"on":i<B.i?"done":""}" data-i="${i}"><span class="no">${i+1}</span><h3>${b.n}</h3><div class="rx">${b.sec}秒</div><div class="hit"><b>効く場所</b>　${b.hit||""}</div><svg class="fig" data-f="${i}" viewBox="0 0 240 200" aria-hidden="true"></svg><div class="cap">${b.cap}</div><ul class="how">${b.how.map(h=>`<li>${h}</li>`).join("")}</ul>${b.chk?`<h4 class="chkh">肩甲骨が下がっているかの見分け方</h4><svg class="fig" data-c="1" viewBox="0 0 240 200" aria-hidden="true"></svg><ul class="how chk">${b.chk.map(c=>`<li>${c}</li>`).join("")}</ul>`:""}</li>`).join("");$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{sv.innerHTML=drawB(BED[+sv.dataset.f],2400);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{sv.innerHTML=scapCheck(4000);});}
+function renderList(){$("bedlist").innerHTML=BED.map((b,i)=>`<li class="${i===B.i?"on":i<B.i?"done":""}" data-i="${i}"><span class="no">${i+1}</span><h3>${b.n}</h3><div class="rx">${b.sec}秒</div><div class="hit"><b>効く場所</b>　${s1(b.hit||"")}</div><svg class="fig" data-f="${i}" viewBox="0 0 240 200" aria-hidden="true"></svg><div class="cap">${b.cap}</div><ul class="how">${b.how.map(h=>`<li>${h}</li>`).join("")}</ul>${b.chk?`<h4 class="chkh">肩甲骨が下がっているかの見分け方</h4><svg class="fig" data-c="1" viewBox="0 0 240 200" aria-hidden="true"></svg><ul class="how chk">${b.chk.map(c=>`<li>${c}</li>`).join("")}</ul>`:""}</li>`).join("");$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{sv.innerHTML=drawB(BED[+sv.dataset.f],2400);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{sv.innerHTML=scapCheck(4000);});}
 let cur=0;
 function go(i){B.i=i;B.half=0;$("bside").textContent="";
  if(i>=BED.length){B.run=false;clearInterval(B.tm);$("bnow").textContent="おわり";$("bmode").textContent="おわり";$("bmode").className="mode";$("brep").textContent="";$("bclock").textContent="0:00";$("bcue").textContent="起き上がったら、耳と肩を遠ざけて一日を始める。";$("bgo").textContent="もう一度";$("bbar").style.width="100%";beep(880,.15);beep(1175,.15,.18);beep(1568,.3,.36);renderList();return;}
@@ -3166,7 +3193,7 @@ function drawD(i,ms){const D=DAY[i],T=5600,t=ms%T,k=t<2400?0:t<2800?(t-2400)/400
  const P=dmix(D.g(ms),D.b(ms),u),bad=u>.5,col=bad?'#e5484d':'#1e9e55',lab=bad?'✕ '+D.lab:'○ 正しい';
  const tg=bad?'':`<rect x="6" y="172" rx="9" height="20" width="${((D.tag.length+6)*11.8+14).toFixed(0)}" fill="#ff5a36"/><text x="13" y="186" font-size="11.5" font-weight="800" fill="#fff">力を入れる：${D.tag}</text>`;
  return D.draw(P,bad)+D.ov(P,bad)+tg+`<rect x="6" y="6" rx="10" height="22" width="${(lab.length*12.5+16).toFixed(0)}" fill="${col}"/><text x="14" y="22" font-size="12.5" font-weight="800" fill="#fff">${lab}</text>`;}
-$("dlist").innerHTML=DAY.map((D,i)=>`<div class="dcard"><svg viewBox="0 0 240 200" data-d="${i}" aria-hidden="true">${drawD(i,1000)}</svg><div class="tx"><span class="when">${D.when}</span><h3>${D.t}</h3><p class="ok">${D.ok}</p><p class="ng">${D.ng}</p><p class="mus"><b class="mh">力を入れる</b>${D.in}</p><p class="off"><b class="mh">抜く</b>${D.off}</p><p class="feel">${D.feel}</p></div></div>`).join("");
+$("dlist").innerHTML=DAY.map((D,i)=>`<div class="dcard"><svg viewBox="0 0 240 200" data-d="${i}" aria-hidden="true">${drawD(i,1000)}</svg><div class="tx"><span class="when">${D.when}</span><h3>${D.t}</h3><p class="ok">${D.ok}</p><p class="ng">${D.ng}</p><p class="mus"><b class="mh">力を入れる</b>${s1(D.in)}</p><p class="off"><b class="mh">抜く</b>${s1(D.off)}</p><p class="feel">${D.feel}</p></div></div>`).join("");
 const RM=matchMedia("(prefers-reduced-motion: reduce)");const t0=performance.now();
 (function loop(now){const act=B.i>=0&&B.i<BED.length;window.runLock&&runLock('pos',act);$("bquit").hidden=!act;const vis=$("bfig").getClientRects().length>0;if(vis){const t=RM.matches?1500:now-t0;$("bfig").innerHTML=pfig(drawB(BED[cur],B.i===cur&&B.i>=0&&B.i<BED.length?runT(BED[cur],B.run?BED[cur].sec*1000-(B.end-Date.now()):BED[cur].sec*1000-B.rem):t));$("bedlist").querySelectorAll("svg[data-f]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawB(BED[+sv.dataset.f],t);});document.querySelectorAll("svg[data-d]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=drawD(+sv.dataset.d,t);});$("bedlist").querySelectorAll("svg[data-c]").forEach(sv=>{const r=sv.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;sv.innerHTML=scapCheck(t);});}requestAnimationFrame(loop);})(performance.now());
 
@@ -3179,8 +3206,9 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)");const t0=performance.now
   state(){const n=BED.length;
    if(B.i>=n){const b=BED[n-1];return {ctx:"朝ベッド ・ おわり",svg:pfig(drawB(b,1500)),vb:"0 0 240 200",title:"おわり",sub:"起き上がったら、耳と肩を遠ざけて一日を始める。",big:null,frac:1,l:mmss(TOT),r:"",main:"done",done:true,snd};}
    const i=Math.max(0,B.i),b=BED[i],left=Math.max(0,(B.run?B.end-Date.now():B.rem)/1000),el=Math.max(0,b.sec-left),w=el%15,keep=w<10,sl=Math.max(1,Math.ceil((keep?10:15)-w)),reps=Math.ceil(b.sec/15),rep=Math.min(reps,Math.floor(el/15)+1);
-   return {ctx:"朝ベッド ・ "+(i+1)+" / "+n,svg:pfig(drawB(b,runT(b,el*1000))),vb:"0 0 240 200",title:b.n,sub:b.pose+" ・ "+rep+" / "+reps+"回目"+(B.half&&b.half?" ・ → "+b.half:""),big:{n:sl,u:"秒",m:keep?"keep":"off"},frac:el/b.sec,l:mmss(el),r:"-"+mmss(left),main:B.run?"pause":"play",snd,
-    info:()=>({html:`<h3>${b.n}</h3><p class="rp-mus">効く場所 <b>${b.hit||""}</b></p><ul>${b.how.map(h=>`<li>${h}</li>`).join("")}</ul>`+(b.chk?`<h4>肩甲骨が下がっているかの見分け方</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><ul>${b.chk.map(c=>`<li>${c}</li>`).join("")}</ul>`:""),fig:b.chk?(ms=>({vb:"0 0 240 200",h:scapCheck(ms)})):null})};},
+   const HT=[["neckF"],["mid"],["back","mid"]],hw=(b.how||[]).map(s1);
+   return {hot:HT[i]||[],exk:"pos:"+i,exn:b.n,tip:null,ctx:"朝ベッド ・ "+(i+1)+" / "+n,svg:pfig(drawB(b,runT(b,el*1000))),vb:"0 0 240 200",title:b.n,sub:b.pose+" ・ "+rep+" / "+reps+"回目"+(B.half&&b.half?" ・ → "+b.half:""),big:{n:sl,u:"秒",m:keep?"keep":"off"},frac:el/b.sec,l:mmss(el),r:"-"+mmss(left),main:B.run?"pause":"play",snd,
+    info:()=>({html:`<h3>${b.n}</h3><p class="rp-mus">効く場所 <b>${s1(b.hit||"")}</b></p><ul>${b.how.map(h=>`<li>${h}</li>`).join("")}</ul>`+(b.chk?`<h4>肩甲骨が下がっているかの見分け方</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><ul>${b.chk.map(c=>`<li>${c}</li>`).join("")}</ul>`:""),fig:b.chk?(ms=>({vb:"0 0 240 200",h:scapCheck(ms)})):null})};},
   act(a){const n=BED.length;
    if(a==="main"){if(B.i>=n)return "close";$("bgo").click();}
    else if(a==="next"){if(B.i>=0&&B.i<n)$("bskip").click();}
@@ -3742,11 +3770,13 @@ $("lquit").addEventListener("click",ev=>{const b=ev.currentTarget;
    const pn=p.bwr&&PH[S.i+1]?PH[S.i+1]:null;const pi=Math.floor(S.el/6)%3,ring=pn?RING[pn.e.k][0]:p.t==="warm"&&!p.bw?RING.warm[p.step<=1?0:p.step<=3?1:2]:RING[e.k][pi];
    if(S.run||done)ph3=(ph3+fdt*(p.t==="work"?1:.5)/(PER[e.k]||2.6))%1;
    const fk=pn?pn.e.k:e.k,f=figSVG(fk,RM.matches?.5:ph3,ring,true,angOf(fk,ANG));
-   const o={ctx:(S.day==="T"?"下半身":"ジム "+S.day+"の日")+" ・ 経過 "+fmt(S.total),svg:f.h,vb:f.vb,ang:NO3[e.k]?null:ANGN[ANG]};
+   const XT={sq:["quad","glute"],bul:["quad","glute"],lp:["quad","glute"],box:["quad","glute","calf"],vj:["quad","glute","calf"],pogo:["calf"],calf:["calf"],rdl:["ham"],dl:["ham"],lc:["ham"],curl:["bic"],bench:["tri","delt"],inc:["delt"],dip:["tri"],wpull:["bic"],spu:["lat"],erg:["lat","mid","quad"],sap:["lat"],pend:["delt"],fp:["delt"],pt:["delt"]};
+   const mk=pn?pn.e.k:e.k,mn=pn?pn.e.n:e.n;
+   const o={ctx:(S.day==="T"?"下半身":"ジム "+S.day+"の日")+" ・ 経過 "+fmt(S.total),svg:f.h,vb:f.vb,ang:NO3[fk]?null:ANGN[ANG],hot:[...new Set([...(HOTG[mk]||[]),...(XT[mk]||[])])],exk:"gym:"+mk,exn:mn,tip:(P[mk]||[])[pi]||null};
    if(done){const q=S.quit;return {...o,title:q!=null?"おつかれ。":"出し切った。",sub:q!=null?(q?"途中で終了。ここまでの"+q+"セットを記録した。":"途中で終了。終えたセットはなかった。"):"30分以内に食べる。次のジムは1日空けてから。",big:null,frac:1,l:fmt(S.total),r:"",main:"done",done:true,snd:S.snd};}
    const left=leftOf(p),lt=(p.t==="work"&&p.last&&e.max)?e.lim:(p.t==="rest"&&p.nextLast&&e.max)?"次のセット："+e.lim:(e.k==="sq"&&p.t==="move")?"セーフティバーは必ずセット":"";
    let sub,big,main=S.run?"pause":"play";
-   if(p.bw){sub="準備で背中を温める "+p.step+"/"+p.of+" ・ 効く："+p.bw.mus;const rn=/(\d+)回/.exec(p.bw.dose);if(rn){big={n:rn[1],u:"回",m:"rep"};if(S.run)main="check";}else big={n:fmt(left),m:"time"};}
+   if(p.bw){sub="準備 "+p.step+"/"+p.of+" ・ "+p.bw.mus;const rn=/(\d+)回/.exec(p.bw.dose);if(rn){big={n:rn[1],u:"回",m:"rep"};if(S.run)main="check";}else big={n:fmt(left),m:"time"};}
    else if(p.t==="warm"){sub=p.txt+"（準備 "+p.step+"/5）";big={n:fmt(left),m:"time"};}
    else if(p.t==="move"){sub="準備："+p.txt;big={n:fmt(left),m:"ready"};}
    else if(p.bwr){const q=PH[S.i+1];sub="ひと息 ・ 準備 "+(q&&q.bw?q.step+"/"+q.of+" ・ "+q.bw.dose:"");big={n:fmt(left),m:"rest"};}
@@ -3756,7 +3786,7 @@ $("lquit").addEventListener("click",ev=>{const b=ev.currentTarget;
    const nx=p.t==="rest"&&p.pairRest?p.e:e;
    const bwN=p.bwr&&PH[S.i+1]?PH[S.i+1]:null;
    return {...o,title:bwN?"次："+bwN.e.n:p.t==="rest"?"次："+nm(nx):e.n,pref:p.bw?{id:p.bw.id,n:p.bw.n,v:BW.get(p.bw.id)}:null,sub,big,frac:Math.min(1,S.el/(p.d+S.ext)),l:fmt(S.el),r:p.t==="work"||(p.bw&&main==="check")?"目安 "+fmt(p.d+S.ext):"-"+fmt(left),main,snd:S.snd,extra:p.t==="rest"?"＋15秒":null,
-    info:()=>{const k=(bwN?bwN.e:nx).k;return {html:`<h3>${esc((bwN?bwN.e:nx).n)}</h3>`+((p.bw||(bwN&&bwN.bw))?`<p class="rp-mus">効く場所 <b>${(p.bw||bwN.bw).mus}</b></p>`:"")+`<ol class="rp-pts">${(P[k]||[]).map(x=>`<li>${x}</li>`).join("")}</ol>`+(nx.max&&nx.lim?`<p class="rp-lim">${esc(nx.lim)}</p>`:"")+(GB[k]?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg>`:""),
+    info:()=>{const k=(bwN?bwN.e:nx).k;return {html:`<h3>${esc((bwN?bwN.e:nx).n)}</h3>`+((p.bw||(bwN&&bwN.bw))?`<p class="rp-mus">効く場所 <b>${(p.bw||bwN.bw).mus}</b></p>`:"")+`<ol class="rp-pts">${(P[k]||[]).map(x=>`<li>${x}</li>`).join("")}</ol>`+(nx.max&&nx.lim?`<p class="rp-lim">${esc(nx.lim)}</p>`:"")+(GB[k]?`<h4>フォームチェック</h4><svg class="rp-anim" viewBox="0 0 240 200"></svg><p class="rp-ok">${GB[k].ok}</p><p class="rp-ng">${GB[k].ng}</p>`:""),
      fig:GB[k]?(ms=>{const tt=ms/1000,cy=tt%6,ca=cy<2.4?0:cy<2.9?(cy-2.4)/.5:cy<5.5?1:1-(cy-5.5)/.5;const r=cmpSVG(k,(tt/(PER[k]||2.6))%1,ca);return r?{vb:r.vb,h:r.h}:null;}):null};}};},
   act(a){const done=S.i>=PH.length,p=PH[Math.min(S.i,PH.length-1)];
    if(a==="main"){if(done)return "close";if((p.t==="work"||(p.bw&&/回/.test(p.bw.dose)))&&S.run)$("lnext").click();else $("lplay").click();}
@@ -3793,12 +3823,44 @@ render();bwl();lbar();view("today");glog();requestAnimationFrame(tick);
  const M={rep:"回数で数える",time:"時間で数える",keep:"キープ",rest:"休憩",off:"休む",ready:"準備"};
  const lock=on=>window.__lock&&__lock("run",on);
  function toast(t){const e=q(".rp-toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{e.hidden=true},2600);}
- function sheet(on){shOpen=on;q(".rp-shade").hidden=!on;q(".rp-sheet").hidden=!on;shFig=null;
-  if(on&&K){const s=RUNP[K].state(),inf=s.info&&s.info();q(".rp-shbody").innerHTML=inf?inf.html:"<p>この画面の説明はありません。</p>";shFig=inf&&inf.fig;q(".rp-sheet").scrollTop=0;}}
+ /* ===== 体マップ：狙いの筋肉(赤)と、自分が効いてると感じた場所(緑・タップで記録) ===== */
+ const RG={neckF:"首の前",chest:"胸",delt:"肩",serr:"脇の前（前鋸筋）",abs:"お腹",bic:"腕の前",fore:"前腕・握力",quad:"太もも前",
+  trapU:"首の付け根（僧帽筋上部）",mid:"肩甲骨の間",lat:"脇の下の背中（広背筋）",tri:"腕の後ろ",back:"背骨の両脇",low:"腰",glute:"お尻",ham:"もも裏",calf:"ふくらはぎ"};
+ const E=(x,y,rx,ry,k)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" data-r="${k}"/>`,E2=(c,dx,y,rx,ry,k)=>E(c-dx,y,rx,ry,k)+E(c+dx,y,rx,ry,k);
+ const SIL=c=>`<g class="sil"><circle cx="${c}" cy="20" r="13"/><rect x="${c-7}" y="30" width="14" height="14" rx="4"/><path d="M${c-40} 52Q${c-40} 44 ${c-30} 44H${c+30}Q${c+40} 44 ${c+40} 52L${c+27} 128Q${c+30} 140 ${c+28} 152H${c-28}Q${c-30} 140 ${c-27} 128Z"/>`+
+  [-1,1].map(g=>`<path d="M${c+g*40} 52L${c+g*50} 100L${c+g*52} 138L${c+g*44} 140L${c+g*40} 102L${c+g*31} 70Z"/><path d="M${c+g*28} 148L${c+g*25} 205L${c+g*20} 250H${c+g*6}L${c+g*4} 205L${c+g*2} 150Z"/>`).join("")+`</g>`;
+ const ZF=c=>E(c,40,6,5,"neckF")+E2(c,35,58,9,11,"delt")+E2(c,15,66,14,10,"chest")+E2(c,27,88,5,11,"serr")+E(c,104,13,22,"abs")+E2(c,44,84,6,13,"bic")+E2(c,48,120,5,13,"fore")+E2(c,14,178,10,27,"quad");
+ const ZB=c=>E2(c,15,48,12,5,"trapU")+E2(c,35,58,9,11,"delt")+E(c,72,13,13,"mid")+E2(c,22,94,9,20,"lat")+E2(c,44,84,6,13,"tri")+E2(c,6,100,4,20,"back")+E(c,126,13,7,"low")+E2(c,12,148,12,10,"glute")+E2(c,13,186,10,24,"ham")+E2(c,12,228,7,13,"calf");
+ const FK="feel.map";let FL={};try{FL=JSON.parse(localStorage.getItem(FK))||{}}catch(e){}let fdb=null;
+ window.claude?.use?.("db").then(d=>{if(!d)return;fdb=d;d.collection("prefs").doc("feel").get().then(x=>{const r=x&&x.exists&&x.data&&x.data();if(r&&r.m)FL={...r.m,...FL};}).catch(()=>{});}).catch(()=>{});
+ const fsave=()=>{try{localStorage.setItem(FK,JSON.stringify(FL))}catch(e){}if(fdb)fdb.collection("prefs").doc("feel").set({m:JSON.parse(JSON.stringify(FL)),updated:new Date().toISOString()}).catch(()=>{});};
+ function warn(hot,fl){const w=[],H=new Set(hot),F=new Set(fl);
+  if(F.has("trapU")&&!H.has("trapU"))w.push("首の付け根に来ている → 肩がすくんでいるかも。肩を下げて、軽くする");
+  if(F.has("low")&&!H.has("low"))w.push("腰に来ている → お腹を固めて、反らせない");
+  if(F.has("fore")&&!H.has("fore")&&(H.has("lat")||H.has("mid")))w.push("前腕ばかり → 手は引っかけるだけ、肘で引く");
+  if(F.size&&hot.length&&!hot.some(h=>F.has(h)))w.push("狙いの場所に来ていない → 重さを下げて形を見直す");
+  return w;}
+ let MS=null;
+ function mapHTML(){const s=MS,hot=s.hot||[],fl=(FL[s.exk]&&FL[s.exk].r)||[];const cls=k=>(hot.includes(k)?" t":"")+(fl.includes(k)?" f":"");
+  const svg=`<svg class="bmap" viewBox="0 0 320 262">${SIL(80)}${SIL(240)}<g class="zz">${ZF(80)}${ZB(240)}</g><text x="80" y="260" text-anchor="middle">前</text><text x="240" y="260" text-anchor="middle">後ろ</text></svg>`.replace(/data-r="(\w+)"/g,(m,k)=>`data-r="${k}" class="z${cls(k)}"`);
+  const w=warn(hot,fl);
+  return `<h3>${s.exn||""}</h3><div class="bleg"><span class="lt">狙い</span><span class="lf">効いてると感じた（タップ）</span></div>${svg}`+
+   `<p class="bline"><b>狙い</b>${hot.map(k=>RG[k]).join("・")||"—"}</p><p class="bline"><b>感じた</b>${fl.map(k=>RG[k]).join("・")||"図をタップ"}</p>`+w.map(x=>`<p class="bwarn">${x}</p>`).join("");}
+ function sheet(on,mode){shOpen=on;q(".rp-shade").hidden=!on;q(".rp-sheet").hidden=!on;shFig=null;MS=null;
+  if(on&&K){const s=RUNP[K].state();q(".rp-sheet .hd b").textContent=mode==="map"?"効いてる場所":"注意ポイント";
+   if(mode==="map"){MS=s;q(".rp-shbody").innerHTML=mapHTML();}
+   else{const inf=s.info&&s.info();q(".rp-shbody").innerHTML=inf?inf.html:"<p>—</p>";shFig=inf&&inf.fig;}q(".rp-sheet").scrollTop=0;}}
+ q(".rp-sheet").addEventListener("click",e=>{const z=e.target.closest("[data-r]");if(!z||!MS)return;const k=z.dataset.r,c=FL[MS.exk]||{n:MS.exn,r:[]};
+  c.r=c.r.includes(k)?c.r.filter(x=>x!==k):[...c.r,k];c.n=MS.exn;c.at=new Date().toISOString();FL[MS.exk]=c;fsave();q(".rp-shbody").innerHTML=mapHTML();});
+ /* 図を左右にスワイプで向きを変える。タップで体マップ */
+ {const cd=q(".rp-card");let x0=null,y0=0;cd.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;});
+  cd.addEventListener("pointerup",e=>{if(x0==null||!K)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;
+   if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)){const s=RUNP[K].state();if(s.ang){RUNP[K].act("ang");if(dx>0){RUNP[K].act("ang");}}}
+   else if(Math.abs(dx)<10&&Math.abs(dy)<10)sheet(true,"map");});}
  window.runOpen=k=>{K=k;sig="";closeT=0;R.hidden=false;sheet(false);q(".rp-toast").hidden=true;lock(true);};
  function close(){if(!K)return;const k=K;K=null;R.hidden=true;sheet(false);lock(false);try{RUNP[k].act("close")}catch(e){}if(window.__kaiTop)__kaiTop();}
  function act(a){if(!K)return;const A=RUNP[K];
-  if(a==="info"){sheet(!shOpen);return;}if(a==="shut"){sheet(false);return;}
+  if(a==="info"){sheet(!shOpen,"info");return;}if(a==="map"){sheet(true,"map");return;}if(a==="shut"){sheet(false);return;}
   if(a==="close"){const s=A.state();if(s.done||Date.now()-closeT<3000){close();}else{closeT=Date.now();toast("もう一度押すと終了（ここまでは記録）");}return;}
   const r=A.act(a);if(r==="close")close();else if(a==="like")toast(r>0?"♥ 好きに入れた。次から出やすくなる":"好きを取り消した");else if(a==="hate")toast(r<0?"⊖ 次から出さない（解説で戻せる）":"嫌いを取り消した");sig="";}
  R.addEventListener("click",e=>{const b=e.target.closest("[data-rp]");if(b)act(b.dataset.rp);});
@@ -3812,10 +3874,11 @@ render();bwl();lbar();view("today");glog();requestAnimationFrame(tick);
    if(g!==sig){sig=g;const mb=q(".rp-main");mb.className="rp-main"+(s.main==="check"||s.main==="done"?" check":"");mb.innerHTML=IC[s.main==="done"?"check":s.main]||IC.play;
     mb.setAttribute("aria-label",{pause:"一時停止",play:"再開",check:"できた・次へ",done:"終わって閉じる"}[s.main]||"");
     q("[data-rp=snd]").innerHTML=(s.snd?IC.snd1:IC.snd0)+"<span>音"+(s.snd?"オン":"オフ")+"</span>";
-    const ab=q("[data-rp=ang]");ab.style.visibility=s.ang?"visible":"hidden";
+    q(".rp-dots").style.visibility=s.ang?"visible":"hidden";
     q("[data-rp=prev]").style.visibility=q("[data-rp=next]").style.visibility=s.done?"hidden":"visible";
     const pf=s.pref;q(".rp-foot").innerHTML=(pf?`<button class="pf" data-rp="hate" aria-pressed="${pf.v<0}" aria-label="嫌い・次から出さない"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg><span>${pf.v<0?"出さない":"嫌い"}</span></button>`:"")+'<div class="mid">'+(s.step?'<button class="pm" data-rp="minus" aria-label="1回減らす">−</button><span class="lb">回数を直す</span><button class="pm" data-rp="plus" aria-label="1回増やす">＋</button>':s.extra?`<button class="ex" data-rp="extra">${s.extra}</button>`:"")+'</div>'+(pf?`<button class="pf" data-rp="like" aria-pressed="${pf.v>0}" aria-label="好き・出やすくする"><svg viewBox="0 0 24 24" class="i"${pf.v>0?' style="fill:#1ed760;stroke:#1ed760"':""}><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>好き</span></button>`:"");}
-   if(s.ang){const al=q("[data-rp=ang] span");if(al.textContent!==s.ang)al.textContent=s.ang;}
+   {const dn=["横","斜め","後ろ","足側"].indexOf(s.ang)%3,ds=q(".rp-dots");const t=s.ang?`<i class="${dn===0?"on":""}"></i><i class="${dn===1?"on":""}"></i><i class="${dn===2||s.ang==="足側"?"on":""}"></i><span>${s.ang} ・ 左右にスワイプ</span>`:"";if(ds.dataset.t!==t){ds.dataset.t=t;ds.innerHTML=t;}
+    const tp=q(".rp-tip"),tt=s.tip?"⚠ "+s.tip:"";if(tp.textContent!==tt){tp.textContent=tt;tp.hidden=!tt;}}
    if(shOpen&&shFig){const a=q(".rp-shbody svg.rp-anim");if(a){const f=shFig(performance.now()-t0);if(f){a.setAttribute("viewBox",f.vb);a.innerHTML=f.h;}}}}}
   requestAnimationFrame(frame);}
  requestAnimationFrame(frame);
