@@ -13,6 +13,11 @@
 <link rel="icon" href="icon-192.png">
 <script src="sync.js"></script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>/* ホーム画面版は開きっぱなしで古い版が残るので、前に出るたびに新しい版を確かめ、実施中でなければ読み直す */
+window.KV="f790fc30d6";(function(){let busy=0;const chk=()=>{if(busy||document.visibilityState!=="visible")return;busy=1;
+ fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.text():"").then(v=>{v=v.trim();busy=0;const run=document.getElementById("runp");
+  if(v&&v!==window.KV&&!(run&&!run.hidden)){navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(g=>g&&g.update()).catch(()=>{});location.reload();}}).catch(()=>{busy=0;});};
+ document.addEventListener("visibilitychange",chk);addEventListener("pageshow",chk);addEventListener("focus",chk);setTimeout(chk,1500);})();</script>
 <!DOCTYPE html>
 <title>からだノート</title>
 <meta name="claude:search" content="体型の記録と3D表示、撮影ガイド、筋トレメニューをまとめた個人用のからだノート。体型・撮影・筋トレの3タブで、筋トレはジム・自室・朝ベッドの3つから選び、全種目を動く人体図で見ながらタイマーで進められる。">

@@ -5,5 +5,5 @@ self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET")return;c
  if(!same&&!/cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|fonts\.(googleapis|gstatic)\.com/.test(u.host))return;
  // 画面(index.html)と sw.js は新しい版を優先、圏外ならキャッシュ。他はキャッシュ優先
  if(same&&(r.mode==="navigate"||u.pathname.endsWith("/")||/index\.html$|sw\.js$|sync\.js$/.test(u.pathname))){
-  e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(x=>x||caches.match("./"))));return}
+  e.respondWith(fetch(u.href,{cache:"no-store",credentials:"same-origin"}).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp));return res}).catch(()=>caches.match(r).then(x=>x||caches.match("./"))));return}
  e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==="opaque"){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res})))});
